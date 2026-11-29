@@ -1,0 +1,60 @@
+# Workers fixos do Calango (Máquina 2): 3 workers Celery com hostname worker-1..3.
+#   docker compose -f docker-compose-workers.yaml up -d
+name: calango-workers
+
+x-worker-env: &worker-env
+  AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+  AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres/airflow
+  AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+  AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Sao_Paulo
+  # Distribuição: um slot por worker, prefetch de uma mensagem, ack no fim da task.
+  AIRFLOW__CELERY__WORKER_CONCURRENCY: "1"
+  AIRFLOW__CELERY__WORKER_PREFETCH_MULTIPLIER: "1"
+  AIRFLOW__CELERY__TASK_ACKS_LATE: "True"
+  # Hostname registrado na task instance = hostname do container (liga task -> worker).
+  AIRFLOW__CORE__HOSTNAME_CALLABLE: socket.gethostname
+  # SIGTERM só para o processo principal do Celery -> warm shutdown (espera a task terminar).
+  DUMB_INIT_SETSID: "0"
+
+x-worker-common: &worker-common
+  image: apache/airflow:2.10.3
+  user: "${AIRFLOW_UID:-50000}:0"
+  env_file: .env
+  environment: *worker-env
+  command: ["celery", "worker"]
+  volumes:
+    - ../airflow-scheduler/dags:/opt/airflow/dags
+    - ../airflow-scheduler/logs:/opt/airflow/logs
+  networks:
+    - airflow-net
+  healthcheck:
+    test: ["CMD-SHELL", 'celery --app airflow.providers.celery.executors.celery_executor.app inspect ping -d "celery@$${HOSTNAME}" || exit 1']
+    interval: 30s
+    timeout: 10s
+    retries: 5
+    start_period: 30s
+  stop_grace_period: 3m
+  restart: unless-stopped
+
+services:
+  airflow-worker-1:
+    <<: *worker-common
+    container_name: calango-worker-1
+    hostname: worker-1
+
+  airflow-worker-2:
+    <<: *worker-common
+    container_name: calango-worker-2
+    hostname: worker-2
+
+  airflow-worker-3:
+    <<: *worker-common
+    container_name: calango-worker-3
+    hostname: worker-3
+
+networks:
+  airflow-net:
+    name: calango-scheduler_airflow-net
+    external: true

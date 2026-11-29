@@ -1,0 +1,33 @@
+# 12:40:42 consulta batch (queued+running, fila default) com tasks ativas
+total_entries 3
+  capturar_carts running da844779e96e
+  capturar_products running e487da6f0fa8
+  capturar_users queued -
+alvo: hostname da844779e96e
+$ python3 autoscaler/controlador.py --remover da844779e96e
+2026-11-29 12:40:42 INFO ensaio de remoção: calango-workers-airflow-worker-2 (hostname da844779e96e)
+2026-11-29 12:40:42 INFO parada solicitada: da844779e96e (docker stop --timeout 180)
+2026-11-29 12:40:57 INFO container da844779e96e saiu com código 0 após 15.0 s
+2026-11-29 12:40:57 INFO container da844779e96e removido
+exit=0
+
+# Resultado da run (horários America/Sao_Paulo; o log acima está no fuso do host, UTC-4, ou seja +1 h)
+etapa5_remocao_task_ativa          capturar_carts     success  tentativa=1 worker=da844779e96e  inicio=13:40:33 fim=13:40:55
+etapa5_remocao_task_ativa          capturar_products  success  tentativa=1 worker=e487da6f0fa8  inicio=13:40:33 fim=13:40:54
+etapa5_remocao_task_ativa          capturar_users     running  tentativa=1 worker=e487da6f0fa8  inicio=13:40:54 fim=-
+dag_run state: running
+
+# Trecho do log da task capturar_carts (executada na réplica removida)
+[2026-11-29T16:40:35.064+0000] {captura_fakestore.py:44} INFO - carts: 7 registros gravados pelo worker da844779e96e
+[2026-11-29T16:40:35.064+0000] {captura_fakestore.py:46} INFO - Simulando processamento por 20 s
+[2026-11-29T16:40:55.086+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=captura_fakestore, task_id=capturar_carts, run_id=etapa5_remocao_task_ativa, execution_date=20261129T164033, start_date=20261129T164033, end_date=20261129T164055
+[2026-11-29T16:40:55.121+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+
+e487da6f0fa8 calango-workers-airflow-worker-1 Up 2 minutes (healthy)
+
+# Resultado final da run
+etapa5_remocao_task_ativa          capturar_carts     success  tentativa=1 worker=da844779e96e  inicio=13:40:33 fim=13:40:55
+etapa5_remocao_task_ativa          capturar_products  success  tentativa=1 worker=e487da6f0fa8  inicio=13:40:33 fim=13:40:54
+etapa5_remocao_task_ativa          capturar_users     success  tentativa=1 worker=e487da6f0fa8  inicio=13:40:54 fim=13:41:15
+etapa5_remocao_task_ativa          consolidar         success  tentativa=1 worker=e487da6f0fa8  inicio=13:41:15 fim=13:41:15
+dag_run state: success

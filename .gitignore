@@ -1,0 +1,5 @@
+.DS_Store
+.env
+airflow-scheduler/logs/
+autoscaler/controlador.log
+__pycache__/

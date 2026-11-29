@@ -1,0 +1,50 @@
+# Workers dinâmicos do Calango (Máquina 2): um serviço replicável.
+#   docker compose -f docker-compose-workers-dynamic.yaml up -d --scale airflow-worker=5
+# Sem container_name nem hostname: cada réplica usa o ID curto do container como hostname.
+# A quantidade de réplicas é ajustada pelo autoscaler/controlador.py.
+name: calango-workers
+
+x-worker-env: &worker-env
+  AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+  AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres/airflow
+  AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+  AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Sao_Paulo
+  # Distribuição: um slot por worker, prefetch de uma mensagem, ack no fim da task.
+  AIRFLOW__CELERY__WORKER_CONCURRENCY: "1"
+  AIRFLOW__CELERY__WORKER_PREFETCH_MULTIPLIER: "1"
+  AIRFLOW__CELERY__TASK_ACKS_LATE: "True"
+  # Hostname registrado na task instance = hostname do container (liga task -> réplica).
+  AIRFLOW__CORE__HOSTNAME_CALLABLE: socket.gethostname
+  # SIGTERM só para o processo principal do Celery -> warm shutdown (espera a task terminar).
+  DUMB_INIT_SETSID: "0"
+
+x-worker-common: &worker-common
+  image: apache/airflow:2.10.3
+  user: "${AIRFLOW_UID:-50000}:0"
+  env_file: .env
+  environment: *worker-env
+  command: ["celery", "worker"]
+  volumes:
+    - ../airflow-scheduler/dags:/opt/airflow/dags
+    - ../airflow-scheduler/logs:/opt/airflow/logs
+  networks:
+    - airflow-net
+  healthcheck:
+    test: ["CMD-SHELL", 'celery --app airflow.providers.celery.executors.celery_executor.app inspect ping -d "celery@$${HOSTNAME}" || exit 1']
+    interval: 30s
+    timeout: 10s
+    retries: 5
+    start_period: 30s
+  stop_grace_period: 3m
+  restart: unless-stopped
+
+services:
+  airflow-worker:
+    <<: *worker-common
+
+networks:
+  airflow-net:
+    name: calango-scheduler_airflow-net
+    external: true

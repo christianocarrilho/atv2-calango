@@ -1,0 +1,26 @@
+# Run etapa1_3_fixos (tempo_processamento_s=20), horários America/Sao_Paulo
+etapa1_3_fixos                     capturar_carts     success  tentativa=1 worker=worker-2      inicio=13:37:03 fim=13:37:24
+etapa1_3_fixos                     capturar_products  success  tentativa=1 worker=worker-1      inicio=13:37:03 fim=13:37:23
+etapa1_3_fixos                     capturar_users     success  tentativa=1 worker=worker-3      inicio=13:37:03 fim=13:37:24
+etapa1_3_fixos                     consolidar         success  tentativa=1 worker=worker-1      inicio=13:37:24 fim=13:37:24
+
+# XCom de consolidar
+{'total_registros': 37, 'distribuicao': {'users': 'worker-3', 'products': 'worker-1', 'carts': 'worker-2'}}
+
+# Banco calango
+  tabela  | count 
+----------+-------
+ users    |    10
+ products |    20
+ carts    |     7
+(3 rows)
+
+# Workers Celery online (celery inspect ping)
+->  celery@worker-2: OK
+        pong
+->  celery@worker-1: OK
+        pong
+->  celery@worker-3: OK
+        pong
+
+3 nodes online.
