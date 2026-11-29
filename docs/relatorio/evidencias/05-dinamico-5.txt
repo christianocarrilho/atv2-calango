@@ -1,0 +1,50 @@
+$ docker compose -f docker-compose-workers-dynamic.yaml up -d --scale airflow-worker=5
+ Container calango-workers-airflow-worker-5 Creating 
+ Container calango-workers-airflow-worker-1 Creating 
+ Container calango-workers-airflow-worker-4 Creating 
+ Container calango-workers-airflow-worker-2 Creating 
+ Container calango-workers-airflow-worker-3 Creating 
+ Container calango-workers-airflow-worker-2 Created 
+ Container calango-workers-airflow-worker-3 Created 
+ Container calango-workers-airflow-worker-5 Created 
+ Container calango-workers-airflow-worker-4 Created 
+ Container calango-workers-airflow-worker-1 Created 
+ Container calango-workers-airflow-worker-1 Starting 
+ Container calango-workers-airflow-worker-1 Started 
+ Container calango-workers-airflow-worker-2 Starting 
+ Container calango-workers-airflow-worker-2 Started 
+ Container calango-workers-airflow-worker-3 Starting 
+ Container calango-workers-airflow-worker-3 Started 
+ Container calango-workers-airflow-worker-4 Starting 
+ Container calango-workers-airflow-worker-4 Started 
+ Container calango-workers-airflow-worker-5 Starting 
+ Container calango-workers-airflow-worker-5 Started 
+
+$ docker compose -f docker-compose-workers-dynamic.yaml ps
+NAME                               IMAGE                   COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+calango-workers-airflow-worker-1   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker   46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+calango-workers-airflow-worker-2   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker   46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+calango-workers-airflow-worker-3   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker   46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+calango-workers-airflow-worker-4   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker   46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+calango-workers-airflow-worker-5   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker   46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+
+# hostname de cada réplica (docker inspect .Config.Hostname)
+/calango-workers-airflow-worker-1 e487da6f0fa8
+/calango-workers-airflow-worker-2 da844779e96e
+/calango-workers-airflow-worker-3 666747ac7259
+/calango-workers-airflow-worker-4 8111b3e1e506
+/calango-workers-airflow-worker-5 39653e427ff3
+
+# celery inspect ping
+->  celery@39653e427ff3: OK
+->  celery@8111b3e1e506: OK
+->  celery@da844779e96e: OK
+->  celery@666747ac7259: OK
+->  celery@e487da6f0fa8: OK
+5 nodes online.
+
+# Run etapa3_dinamico_5 (tempo 20 s)
+etapa3_dinamico_5                  capturar_carts     success  tentativa=1 worker=da844779e96e  inicio=13:39:19 fim=13:39:41
+etapa3_dinamico_5                  capturar_products  success  tentativa=1 worker=e487da6f0fa8  inicio=13:39:20 fim=13:39:40
+etapa3_dinamico_5                  capturar_users     success  tentativa=1 worker=666747ac7259  inicio=13:39:19 fim=13:39:41
+etapa3_dinamico_5                  consolidar         success  tentativa=1 worker=e487da6f0fa8  inicio=13:39:41 fim=13:39:41

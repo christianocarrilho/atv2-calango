@@ -1,0 +1,42 @@
+# ANTES
+$ docker ps --format "{{.ID}} {{.Names}} {{.Status}}"
+fcbffcadd467 calango-airflow-scheduler Up 5 minutes (healthy)
+2a101e2c65ce calango-airflow-webserver Up 5 minutes (healthy)
+d3f6a9c7bbb9 calango-flower Up 5 minutes (healthy)
+93421efab2a8 calango-postgres Up 6 minutes (healthy)
+359e7c4066bc calango-redis Up 6 minutes (healthy)
+e487da6f0fa8 calango-workers-airflow-worker-1 Up About a minute (healthy)
+da844779e96e calango-workers-airflow-worker-2 Up About a minute (healthy)
+666747ac7259 calango-workers-airflow-worker-3 Up About a minute (healthy)
+8111b3e1e506 calango-workers-airflow-worker-4 Up About a minute (healthy)
+39653e427ff3 calango-workers-airflow-worker-5 Up About a minute (healthy)
+
+$ docker compose -f docker-compose-workers-dynamic.yaml up -d --no-recreate --scale airflow-worker=2
+ Container calango-workers-airflow-worker-1 Running 
+ Container calango-workers-airflow-worker-2 Running 
+ Container calango-workers-airflow-worker-3 Stopping 
+ Container calango-workers-airflow-worker-5 Stopping 
+ Container calango-workers-airflow-worker-4 Stopping 
+ Container calango-workers-airflow-worker-4 Stopped 
+ Container calango-workers-airflow-worker-4 Removing 
+ Container calango-workers-airflow-worker-3 Stopped 
+ Container calango-workers-airflow-worker-3 Removing 
+ Container calango-workers-airflow-worker-4 Removed 
+ Container calango-workers-airflow-worker-5 Stopped 
+ Container calango-workers-airflow-worker-5 Removing 
+ Container calango-workers-airflow-worker-3 Removed 
+ Container calango-workers-airflow-worker-5 Removed 
+
+# DEPOIS
+fcbffcadd467 calango-airflow-scheduler Up 5 minutes (healthy)
+2a101e2c65ce calango-airflow-webserver Up 5 minutes (healthy)
+d3f6a9c7bbb9 calango-flower Up 5 minutes (healthy)
+93421efab2a8 calango-postgres Up 6 minutes (healthy)
+359e7c4066bc calango-redis Up 6 minutes (healthy)
+e487da6f0fa8 calango-workers-airflow-worker-1 Up About a minute (healthy)
+da844779e96e calango-workers-airflow-worker-2 Up About a minute (healthy)
+
+# celery inspect ping
+->  celery@e487da6f0fa8: OK
+->  celery@da844779e96e: OK
+2 nodes online.
