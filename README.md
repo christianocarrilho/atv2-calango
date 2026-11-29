@@ -15,7 +15,8 @@ docs/relatorio/      relatório e evidências dos ensaios
 ## Preparação
 
 Pare o ambiente da Aula 4 (mesmas portas 8080 e 5555). Crie os `.env` a partir dos exemplos,
-com os mesmos `FERNET_KEY`, `SECRET_KEY` e conexão nos dois:
+com os mesmos `FERNET_KEY`, `SECRET_KEY` e conexão nos dois. A senha do admin deve começar com
+letra ou número: uma senha iniciada por `-` é lida como opção pelo `airflow users create` do `airflow-init`.
 
 ```bash
 cp airflow-scheduler/.env.example airflow-scheduler/.env

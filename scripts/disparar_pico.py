@@ -49,9 +49,11 @@ def _api(metodo: str, caminho: str, corpo: dict | None = None) -> dict:
 
 
 def criar_run(indice: int, base: datetime, tempo: int) -> dict:
-    logical_date = base + timedelta(seconds=indice)
+    # Microssegundos distintos: repetir o pico não colide com runs anteriores nem
+    # com as runs @hourly, que caem na hora cheia.
+    logical_date = base + timedelta(microseconds=indice)
     corpo = {
-        "dag_run_id": f"pico__{base:%Y%m%dT%H%M%S}__{indice + 1:02d}",
+        "dag_run_id": f"pico__{base:%Y%m%dT%H%M%S%f}__{indice + 1:02d}",
         "logical_date": logical_date.isoformat(),
         "conf": {"tempo_processamento_s": tempo},
     }
@@ -67,7 +69,7 @@ def main() -> None:
     if _api("GET", f"/dags/{DAG_ID}")["is_paused"]:
         raise SystemExit(f"A DAG {DAG_ID} está pausada; despause antes do pico.")
 
-    base = datetime.now(timezone.utc).replace(microsecond=0)
+    base = datetime.now(timezone.utc)
     with ThreadPoolExecutor(max_workers=args.runs) as pool:
         runs = list(pool.map(lambda i: criar_run(i, base, args.tempo), range(args.runs)))
 

@@ -161,7 +161,7 @@ def parar_e_remover(container: str) -> None:
         raise ErroRemocao(f"{container} saiu com código {codigo}; preservado para diagnóstico")
     try:
         _docker("rm", container)
-    except RuntimeError as exc:
+    except (RuntimeError, subprocess.TimeoutExpired) as exc:
         raise ErroRemocao(f"falha ao remover {container}: {exc}") from exc
     log.info("container %s removido", container)
 

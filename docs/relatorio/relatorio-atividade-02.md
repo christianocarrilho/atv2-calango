@@ -67,7 +67,7 @@ Com 2 réplicas, run `etapa5_remocao_task_ativa` (20 s). A consulta batch mostro
 | `capturar_users` (que estava na fila) executada em `e487da6f0fa8` | 13:40:54–13:41:15 |
 | Run em `success` | 13:41:15 |
 
-O warm shutdown do Celery esperou a task terminar antes de o container sair. Nenhuma task falhou ou foi repetida.
+Sequência (São Paulo): parada pedida às **13:40:42**, captura concluída às **13:40:55**, container saiu com código 0 às **13:40:57**. Na saída bruta em `evidencias/07-remocao-task-ativa.txt`, o log do controlador está no fuso do host (UTC-4), uma hora atrás; os horários acima já estão convertidos. O warm shutdown do Celery esperou a task terminar antes de o container sair. Nenhuma task falhou ou foi repetida.
 
 **[PRINT]** terminal do `--remover` · Graph da run
 
