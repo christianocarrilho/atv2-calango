@@ -178,25 +178,25 @@ def escolher_replica_ociosa(replicas: list[dict], demanda: dict) -> dict | None:
     return ociosas[-1] if ociosas else None
 
 
-def tentar_descer() -> str:
-    """Reconsulta e remove uma réplica se for seguro. Retorna a ação para o log."""
+def tentar_descer() -> tuple[str, bool]:
+    """Reconsulta e remove uma réplica se for seguro. Retorna (ação para o log, removeu)."""
     demanda = medir_demanda()
     replicas = listar_replicas()
     meta, atual = calcular_meta(demanda["total"]), len(replicas)
     if meta >= atual:
-        return f"descida adiada: meta {meta} >= atual {atual} na reconsulta"
+        return f"descida adiada: meta {meta} >= atual {atual} na reconsulta", False
     if not demanda["completa"]:
-        return "descida adiada: amostra de tasks incompleta"
+        return "descida adiada: amostra de tasks incompleta", False
     conhecidos = {r["hostname"] for r in replicas}
     sem_replica = demanda["hostnames_ativos"] - conhecidos
     if sem_replica:
         log.warning("hostname(s) de task ativa sem réplica correspondente: %s", sorted(sem_replica))
-        return "descida adiada: hostname sem réplica"
+        return "descida adiada: hostname sem réplica", False
     alvo = escolher_replica_ociosa(replicas, demanda)
     if alvo is None:
-        return "descida adiada: nenhuma réplica ociosa"
+        return "descida adiada: nenhuma réplica ociosa", False
     parar_e_remover(alvo["id"])
-    return f"desceu {atual} -> {atual - 1} (removido {alvo['nome']} / {alvo['id']})"
+    return f"desceu {atual} -> {atual - 1} (removido {alvo['nome']} / {alvo['id']})", True
 
 
 def laco() -> None:
@@ -223,8 +223,9 @@ def laco() -> None:
                     excedente_desde = agora
                 espera = agora - excedente_desde
                 if espera >= JANELA_DESCIDA_S:
-                    acao = tentar_descer()  # bloqueia até a réplica sair (limitação aceita, §6.2)
-                    excedente_desde = None  # reinicia a janela após a saída
+                    acao, removeu = tentar_descer()  # bloqueia até a réplica sair (limitação aceita, §6.2)
+                    if removeu:
+                        excedente_desde = None  # reinicia a janela só após a saída (§6.2)
                 else:
                     acao = f"excedente há {espera:.0f}/{JANELA_DESCIDA_S} s"
             else:

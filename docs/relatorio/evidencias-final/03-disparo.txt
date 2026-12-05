@@ -1,0 +1,23 @@
+[2026-12-05 13:35:45 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-airflow-webserver airflow dags unpause captura_fakestore
+dag_id            | is_paused
+==================+==========
+captura_fakestore | False    
+                             
+
+[2026-12-05 13:35:46 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-airflow-webserver airflow dags trigger captura_fakestore -r etapa1_3_fixos -c '{"tempo_processamento_s": 20}'
+[2026-12-05T16:35:47.490+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.basic_auth
+[2026-12-05T16:35:47.491+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+                   |                   |                | data_interval_star |                   |          |                  | last_scheduling_de |                   |          |            |       
+conf               | dag_id            | dag_run_id     | t                  | data_interval_end | end_date | external_trigger | cision             | logical_date      | run_type | start_date | state 
+===================+===================+================+====================+===================+==========+==================+====================+===================+==========+============+=======
+{'tempo_processame | captura_fakestore | etapa1_3_fixos | 2026-12-05         | 2026-12-05        | None     | True             | None               | 2026-12-05        | manual   | None       | queued
+nto_s': 20}        |                   |                | 15:00:00+00:00     | 16:00:00+00:00    |          |                  |                    | 16:35:47+00:00    |          |            |       
+                                                                                                                                                                                                        
+
+[2026-12-05 13:35:47 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-airflow-webserver airflow dags list-runs -d captura_fakestore
+dag_id            | run_id                               | state   | execution_date            | start_date                       | end_date
+==================+======================================+=========+===========================+==================================+=========
+captura_fakestore | etapa1_3_fixos                       | running | 2026-12-05T16:35:47+00:00 | 2026-12-05T16:35:48.407771+00:00 |         
+captura_fakestore | scheduled__2026-12-05T15:00:00+00:00 | running | 2026-12-05T15:00:00+00:00 | 2026-12-05T16:35:47.222930+00:00 |         
+                                                                                                                                            
+

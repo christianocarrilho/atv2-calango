@@ -1,0 +1,52 @@
+[2026-12-05 13:44:45 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select hostname, count(*) filter (where task_id like 'capturar%') capturas, count(*) filter (where task_id='consolidar') consolidacoes, string_agg(distinct state,',') estados, max(try_number) tentativa_max from task_instance where run_id like 'pico__%' group by hostname order by hostname"
+   hostname   | capturas | consolidacoes | estados | tentativa_max 
+--------------+----------+---------------+---------+---------------
+ 84fadcdda790 |        3 |             0 | success |             1
+ 85d0eb2f76e4 |        3 |             2 | success |             1
+ af261fd3ea52 |        3 |             3 | success |             1
+ e32104cbdeeb |        3 |             0 | success |             1
+ e83d161e3835 |        3 |             0 | success |             1
+(5 rows)
+
+
+[2026-12-05 13:44:45 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select right(run_id,2) run, task_id, state, hostname, try_number, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from task_instance where run_id like 'pico__%' order by start_date, run_id"
+ run |      task_id      |  state  |   hostname   | try_number |  inicio  |   fim    
+-----+-------------------+---------+--------------+------------+----------+----------
+ 01  | capturar_carts    | success | af261fd3ea52 |          1 | 13:40:50 | 13:41:12
+ 05  | capturar_users    | success | 84fadcdda790 |          1 | 13:41:00 | 13:41:22
+ 03  | capturar_products | success | e32104cbdeeb |          1 | 13:41:00 | 13:41:32
+ 04  | capturar_products | success | 85d0eb2f76e4 |          1 | 13:41:00 | 13:41:22
+ 02  | capturar_products | success | e83d161e3835 |          1 | 13:41:00 | 13:41:22
+ 01  | capturar_products | success | af261fd3ea52 |          1 | 13:41:12 | 13:41:34
+ 04  | capturar_users    | success | 85d0eb2f76e4 |          1 | 13:41:22 | 13:41:44
+ 03  | capturar_users    | success | 84fadcdda790 |          1 | 13:41:22 | 13:41:45
+ 05  | capturar_products | success | e83d161e3835 |          1 | 13:41:22 | 13:41:46
+ 02  | capturar_users    | success | e32104cbdeeb |          1 | 13:41:32 | 13:41:56
+ 05  | capturar_carts    | success | af261fd3ea52 |          1 | 13:41:35 | 13:41:57
+ 03  | capturar_carts    | success | 85d0eb2f76e4 |          1 | 13:41:44 | 13:42:07
+ 04  | capturar_carts    | success | 84fadcdda790 |          1 | 13:41:45 | 13:42:07
+ 01  | capturar_users    | success | e83d161e3835 |          1 | 13:41:46 | 13:42:08
+ 02  | capturar_carts    | success | e32104cbdeeb |          1 | 13:41:56 | 13:42:18
+ 05  | consolidar        | success | af261fd3ea52 |          1 | 13:41:57 | 13:41:57
+ 03  | consolidar        | success | af261fd3ea52 |          1 | 13:42:08 | 13:42:08
+ 04  | consolidar        | success | 85d0eb2f76e4 |          1 | 13:42:08 | 13:42:08
+ 01  | consolidar        | success | 85d0eb2f76e4 |          1 | 13:42:09 | 13:42:09
+ 02  | consolidar        | success | af261fd3ea52 |          1 | 13:42:19 | 13:42:19
+(20 rows)
+
+
+[2026-12-05 13:44:45 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select run_id, state, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from dag_run order by start_date"
+                run_id                |  state  |  inicio  |   fim    
+--------------------------------------+---------+----------+----------
+ scheduled__2026-12-05T15:00:00+00:00 | success | 13:35:47 | 13:36:13
+ etapa1_3_fixos                       | success | 13:35:48 | 13:36:22
+ etapa3_dinamico_5                    | success | 13:38:05 | 13:38:30
+ etapa5_remocao_task_ativa            | success | 13:39:18 | 13:40:05
+ pico__20261205T164049401435__01      | success | 13:40:50 | 13:42:09
+ pico__20261205T164049401435__02      | success | 13:40:50 | 13:42:20
+ pico__20261205T164049401435__03      | success | 13:40:50 | 13:42:09
+ pico__20261205T164049401435__04      | success | 13:40:50 | 13:42:09
+ pico__20261205T164049401435__05      | success | 13:40:50 | 13:41:58
+(9 rows)
+
+

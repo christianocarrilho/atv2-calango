@@ -1,0 +1,11 @@
+[2026-12-05 13:35:15 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml ps --format 'table {{.Name}}	{{.Service}}	{{.Status}}'
+NAME               SERVICE            STATUS
+calango-worker-1   airflow-worker-1   Up 15 seconds (healthy)
+calango-worker-2   airflow-worker-2   Up 15 seconds (healthy)
+calango-worker-3   airflow-worker-3   Up 15 seconds (healthy)
+
+[2026-12-05 13:35:15 -03] $ docker inspect -f '{{.Name}} hostname={{.Config.Hostname}}' calango-worker-1 calango-worker-2 calango-worker-3
+/calango-worker-1 hostname=worker-1
+/calango-worker-2 hostname=worker-2
+/calango-worker-3 hostname=worker-3
+

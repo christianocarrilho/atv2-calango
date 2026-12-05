@@ -1,0 +1,10 @@
+[2026-12-05 13:38:33 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select task_id, state, hostname, try_number, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from task_instance where run_id='etapa3_dinamico_5' order by start_date"
+      task_id      |  state  |   hostname   | try_number |  inicio  |   fim    
+-------------------+---------+--------------+------------+----------+----------
+ capturar_products | success | fc2ad8984d8a |          1 | 13:38:05 | 13:38:29
+ capturar_carts    | success | a805d9fc3f45 |          1 | 13:38:05 | 13:38:27
+ capturar_users    | success | 9d79192962cb |          1 | 13:38:05 | 13:38:27
+ consolidar        | success | efc9b2383e64 |          1 | 13:38:29 | 13:38:29
+(4 rows)
+
+

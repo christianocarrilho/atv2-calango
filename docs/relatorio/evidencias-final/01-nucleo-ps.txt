@@ -1,0 +1,9 @@
+[2026-12-05 13:34:52 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml ps -a --format 'table {{.Name}}	{{.Service}}	{{.Status}}	{{.Ports}}'
+NAME                        SERVICE             STATUS                      PORTS
+calango-airflow-init        airflow-init        Exited (0) 18 seconds ago   
+calango-airflow-scheduler   airflow-scheduler   Up 18 seconds (healthy)     8080/tcp
+calango-airflow-webserver   airflow-webserver   Up 18 seconds (healthy)     127.0.0.1:8080->8080/tcp
+calango-flower              flower              Up 18 seconds (healthy)     127.0.0.1:5555->5555/tcp
+calango-postgres            postgres            Up 31 seconds (healthy)     5432/tcp
+calango-redis               redis               Up 31 seconds (healthy)     6379/tcp
+

@@ -1,0 +1,16 @@
+[2026-12-05 13:34:16 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml down
+time="2026-12-05T13:34:16-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
+
+[2026-12-05 13:34:16 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml down
+time="2026-12-05T13:34:16-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
+
+[2026-12-05 13:34:16 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml down -v
+ Volume calango-scheduler_calango-postgres-db Removing 
+ Volume calango-scheduler_calango-postgres-db Removed 
+
+[2026-12-05 13:34:17 -03] $ docker volume ls --filter name=calango
+DRIVER    VOLUME NAME
+
+[2026-12-05 13:34:17 -03] $ lsof -nP -iTCP:8080 -iTCP:5555 -sTCP:LISTEN; echo 'portas 8080/5555 livres (lsof sem saída)'
+portas 8080/5555 livres (lsof sem saída)
+

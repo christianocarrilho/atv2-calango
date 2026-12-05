@@ -1,0 +1,26 @@
+[2026-12-05 13:41:06 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}	{{.Name}}	{{.Status}}'
+CONTAINER ID   NAME                               STATUS
+af261fd3ea52   calango-workers-airflow-worker-1   Up 3 minutes (healthy)
+84fadcdda790   calango-workers-airflow-worker-2   Up 14 seconds (healthy)
+85d0eb2f76e4   calango-workers-airflow-worker-3   Up 14 seconds (healthy)
+e32104cbdeeb   calango-workers-airflow-worker-4   Up 14 seconds (healthy)
+e83d161e3835   calango-workers-airflow-worker-5   Up 14 seconds (healthy)
+
+[2026-12-05 13:41:06 -03] $ airflow_api POST /dags/~/dagRuns/~/taskInstances/list '{"state": ["queued", "running"], "queue": ["default"], "page_limit": 100}' | jq -r '"total_entries=\(.total_entries)", (.task_instances[] | [.dag_run_id, .task_id, .state, .hostname] | @tsv)'
+total_entries=15
+pico__20261205T164049401435__01	capturar_carts	running	af261fd3ea52
+pico__20261205T164049401435__02	capturar_carts	queued	
+pico__20261205T164049401435__03	capturar_carts	queued	
+pico__20261205T164049401435__04	capturar_carts	queued	
+pico__20261205T164049401435__05	capturar_carts	queued	
+pico__20261205T164049401435__01	capturar_products	queued	
+pico__20261205T164049401435__02	capturar_products	running	e83d161e3835
+pico__20261205T164049401435__03	capturar_products	running	e32104cbdeeb
+pico__20261205T164049401435__04	capturar_products	running	85d0eb2f76e4
+pico__20261205T164049401435__05	capturar_products	queued	
+pico__20261205T164049401435__01	capturar_users	queued	
+pico__20261205T164049401435__02	capturar_users	queued	
+pico__20261205T164049401435__03	capturar_users	queued	
+pico__20261205T164049401435__04	capturar_users	queued	
+pico__20261205T164049401435__05	capturar_users	running	84fadcdda790
+

@@ -1,0 +1,9 @@
+[2026-12-05 13:39:24 -03] $ python3 autoscaler/controlador.py --remover efc9b2383e64
+2026-12-05 13:39:24 INFO ensaio de remoção: calango-workers-airflow-worker-2 (hostname efc9b2383e64)
+2026-12-05 13:39:24 INFO parada solicitada: efc9b2383e64 (docker stop --timeout 180)
+2026-12-05 13:39:44 INFO container efc9b2383e64 saiu com código 0 após 20.0 s
+2026-12-05 13:39:44 INFO container efc9b2383e64 removido
+
+[2026-12-05 13:39:44 -03] $ docker ps -a --filter label=com.docker.compose.project=calango-workers --format '{{.ID}} {{.Names}} {{.Status}}'
+af261fd3ea52 calango-workers-airflow-worker-1 Up 2 minutes (healthy)
+

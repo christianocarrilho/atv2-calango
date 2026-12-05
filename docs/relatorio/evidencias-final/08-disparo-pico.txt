@@ -1,0 +1,8 @@
+[2026-12-05 13:40:49 -03] $ python3 scripts/disparar_pico.py --runs 5 --tempo 20
+5 runs criadas em 13:40:49 (America/Sao_Paulo):
+  pico__20261205T164049401435__01  logical_date=2026-12-05T16:40:49.401435+00:00  state=queued
+  pico__20261205T164049401435__02  logical_date=2026-12-05T16:40:49.401436+00:00  state=queued
+  pico__20261205T164049401435__03  logical_date=2026-12-05T16:40:49.401437+00:00  state=queued
+  pico__20261205T164049401435__04  logical_date=2026-12-05T16:40:49.401438+00:00  state=queued
+  pico__20261205T164049401435__05  logical_date=2026-12-05T16:40:49.401439+00:00  state=queued
+
