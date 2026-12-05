@@ -1,0 +1,15 @@
+[2026-12-05 14:32:44 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select run_id, state, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from dag_run order by start_date"
+                run_id                |  state  |  inicio  |   fim    
+--------------------------------------+---------+----------+----------
+ scheduled__2026-12-05T16:00:00+00:00 | success | 14:16:59 | 14:17:25
+ etapa1_3_fixos                       | success | 14:17:00 | 14:17:31
+ etapa3_dinamico_5                    | success | 14:19:05 | 14:19:28
+ etapa5_remocao_task_ativa            | success | 14:20:11 | 14:20:55
+ pico__20261205T172155931749__01      | success | 14:21:56 | 14:23:10
+ pico__20261205T172155931749__02      | success | 14:21:56 | 14:23:09
+ pico__20261205T172155931749__03      | success | 14:21:56 | 14:23:10
+ pico__20261205T172155931749__04      | success | 14:21:56 | 14:23:10
+ pico__20261205T172155931749__05      | success | 14:21:56 | 14:23:01
+(9 rows)
+
+

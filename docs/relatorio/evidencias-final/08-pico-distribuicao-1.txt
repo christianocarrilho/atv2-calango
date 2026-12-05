@@ -1,0 +1,37 @@
+[2026-12-05 14:32:39 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select hostname, count(*) filter (where task_id like 'capturar%') capturas, count(*) filter (where task_id='consolidar') consolidacoes, string_agg(distinct state,',') estados, max(try_number) tentativa_max from task_instance where run_id like 'pico__%' group by hostname order by hostname"
+   hostname   | capturas | consolidacoes | estados | tentativa_max 
+--------------+----------+---------------+---------+---------------
+ 54588b88afda |        3 |             3 | success |             1
+ d276b233dde7 |        3 |             1 | success |             1
+ dd4c30f8650f |        3 |             0 | success |             1
+ dd5830b6d1e8 |        3 |             0 | success |             1
+ efd6531ee3c9 |        3 |             1 | success |             1
+(5 rows)
+
+
+[2026-12-05 14:32:39 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select right(run_id,2) run, task_id, state, hostname, try_number, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from task_instance where run_id like 'pico__%' order by start_date, run_id"
+ run |      task_id      |  state  |   hostname   | try_number |  inicio  |   fim    
+-----+-------------------+---------+--------------+------------+----------+----------
+ 02  | capturar_users    | success | 54588b88afda |          1 | 14:21:56 | 14:22:18
+ 01  | capturar_carts    | success | dd5830b6d1e8 |          1 | 14:22:06 | 14:22:27
+ 04  | capturar_products | success | d276b233dde7 |          1 | 14:22:06 | 14:22:27
+ 03  | capturar_carts    | success | dd4c30f8650f |          1 | 14:22:06 | 14:22:27
+ 05  | capturar_users    | success | efd6531ee3c9 |          1 | 14:22:06 | 14:22:27
+ 01  | capturar_products | success | 54588b88afda |          1 | 14:22:18 | 14:22:39
+ 02  | capturar_products | success | d276b233dde7 |          1 | 14:22:27 | 14:22:47
+ 04  | capturar_carts    | success | dd4c30f8650f |          1 | 14:22:27 | 14:22:48
+ 05  | capturar_products | success | efd6531ee3c9 |          1 | 14:22:27 | 14:22:47
+ 03  | capturar_products | success | dd5830b6d1e8 |          1 | 14:22:27 | 14:22:48
+ 05  | capturar_carts    | success | 54588b88afda |          1 | 14:22:39 | 14:22:59
+ 02  | capturar_carts    | success | d276b233dde7 |          1 | 14:22:48 | 14:23:08
+ 04  | capturar_users    | success | efd6531ee3c9 |          1 | 14:22:48 | 14:23:08
+ 01  | capturar_users    | success | dd4c30f8650f |          1 | 14:22:48 | 14:23:08
+ 03  | capturar_users    | success | dd5830b6d1e8 |          1 | 14:22:48 | 14:23:09
+ 05  | consolidar        | success | 54588b88afda |          1 | 14:23:00 | 14:23:00
+ 02  | consolidar        | success | 54588b88afda |          1 | 14:23:08 | 14:23:08
+ 04  | consolidar        | success | efd6531ee3c9 |          1 | 14:23:09 | 14:23:09
+ 03  | consolidar        | success | d276b233dde7 |          1 | 14:23:09 | 14:23:09
+ 01  | consolidar        | success | 54588b88afda |          1 | 14:23:09 | 14:23:09
+(20 rows)
+
+

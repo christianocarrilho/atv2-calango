@@ -1,0 +1,10 @@
+[2026-12-05 14:20:16 -03] $ airflow_api POST /dags/~/dagRuns/~/taskInstances/list '{"state": ["queued", "running"], "queue": ["default"], "page_limit": 100}' | jq -r '"total_entries=\(.total_entries)", (.task_instances[] | [.dag_run_id, .task_id, .state, .hostname, .try_number] | @tsv)'
+total_entries=3
+etapa5_remocao_task_ativa	capturar_carts	queued		1
+etapa5_remocao_task_ativa	capturar_products	running	54588b88afda	1
+etapa5_remocao_task_ativa	capturar_users	running	d6ddea79ed12	1
+
+[2026-12-05 14:20:16 -03] $ docker ps --filter label=com.docker.compose.project=calango-workers --format '{{.ID}} {{.Names}} {{.Status}}'
+d6ddea79ed12 calango-workers-airflow-worker-2 Up About a minute (healthy)
+54588b88afda calango-workers-airflow-worker-1 Up About a minute (healthy)
+

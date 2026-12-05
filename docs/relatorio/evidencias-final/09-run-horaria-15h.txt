@@ -1,0 +1,22 @@
+[2026-12-05 15:00:27 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select run_id, run_type, state, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from dag_run where run_type='scheduled' order by start_date"
+                run_id                | run_type  |  state  |  inicio  |   fim    
+--------------------------------------+-----------+---------+----------+----------
+ scheduled__2026-12-05T16:00:00+00:00 | scheduled | success | 14:16:59 | 14:17:25
+ scheduled__2026-12-05T17:00:00+00:00 | scheduled | success | 15:00:00 | 15:00:05
+(2 rows)
+
+
+[2026-12-05 15:00:27 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select task_id, state, hostname, try_number, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from task_instance where run_id='scheduled__2026-12-05T17:00:00+00:00' order by start_date"
+      task_id      |  state  |   hostname   | try_number |  inicio  |   fim    
+-------------------+---------+--------------+------------+----------+----------
+ capturar_users    | success | 54588b88afda |          1 | 15:00:00 | 15:00:01
+ capturar_products | success | 54588b88afda |          1 | 15:00:01 | 15:00:02
+ capturar_carts    | success | 54588b88afda |          1 | 15:00:02 | 15:00:04
+ consolidar        | success | 54588b88afda |          1 | 15:00:04 | 15:00:04
+(4 rows)
+
+
+[2026-12-05 15:00:27 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}\t{{.Name}}\t{{.Status}}'
+CONTAINER ID   NAME                               STATUS
+54588b88afda   calango-workers-airflow-worker-1   Up 41 minutes (healthy)
+

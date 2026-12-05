@@ -1,0 +1,9 @@
+[2026-12-05 14:20:21 -03] $ python3 autoscaler/controlador.py --remover d6ddea79ed12
+2026-12-05 14:20:21 INFO ensaio de remoção: calango-workers-airflow-worker-2 (hostname d6ddea79ed12)
+2026-12-05 14:20:21 INFO parada solicitada: d6ddea79ed12 (docker stop --timeout 180)
+2026-12-05 14:20:35 INFO container d6ddea79ed12 saiu com código 0 após 13.2 s
+2026-12-05 14:20:35 INFO container d6ddea79ed12 removido
+
+[2026-12-05 14:20:35 -03] $ docker ps -a --filter label=com.docker.compose.project=calango-workers --format '{{.ID}} {{.Names}} {{.Status}}'
+54588b88afda calango-workers-airflow-worker-1 Up 2 minutes (healthy)
+

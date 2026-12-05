@@ -1,0 +1,142 @@
+2026-12-05 14:20:21 INFO ensaio de remoção: calango-workers-airflow-worker-2 (hostname d6ddea79ed12)
+2026-12-05 14:20:21 INFO parada solicitada: d6ddea79ed12 (docker stop --timeout 180)
+2026-12-05 14:20:35 INFO container d6ddea79ed12 saiu com código 0 após 13.2 s
+2026-12-05 14:20:35 INFO container d6ddea79ed12 removido
+2026-12-05 14:21:42 INFO controlador iniciado: 1..5 workers, ciclo 5 s, janela de descida 30 s
+2026-12-05 14:21:42 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:21:47 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:21:52 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:21:58 INFO queued=14 running=1 total=15 meta=5 atual=1 | subiu 1 -> 5 | containers: dd5830b6d1e8,d276b233dde7,dd4c30f8650f,efd6531ee3c9
+2026-12-05 14:22:03 INFO queued=14 running=1 total=15 meta=5 atual=5 | manter
+2026-12-05 14:22:08 INFO queued=10 running=5 total=15 meta=5 atual=5 | manter
+2026-12-05 14:22:13 INFO queued=10 running=5 total=15 meta=5 atual=5 | manter
+2026-12-05 14:22:19 INFO queued=9 running=5 total=14 meta=5 atual=5 | manter
+2026-12-05 14:22:24 INFO queued=9 running=5 total=14 meta=5 atual=5 | manter
+2026-12-05 14:22:29 INFO queued=5 running=5 total=10 meta=5 atual=5 | manter
+2026-12-05 14:22:34 INFO queued=5 running=5 total=10 meta=5 atual=5 | manter
+2026-12-05 14:22:39 INFO queued=4 running=5 total=9 meta=5 atual=5 | manter
+2026-12-05 14:22:44 INFO queued=4 running=5 total=9 meta=5 atual=5 | manter
+2026-12-05 14:22:49 INFO queued=0 running=5 total=5 meta=5 atual=5 | manter
+2026-12-05 14:22:55 INFO queued=0 running=5 total=5 meta=5 atual=5 | manter
+2026-12-05 14:23:00 INFO queued=0 running=4 total=4 meta=4 atual=5 | excedente há 0/30 s
+2026-12-05 14:23:05 INFO queued=0 running=4 total=4 meta=4 atual=5 | excedente há 5/30 s
+2026-12-05 14:23:10 INFO queued=0 running=0 total=0 meta=1 atual=5 | excedente há 10/30 s
+2026-12-05 14:23:15 INFO queued=0 running=0 total=0 meta=1 atual=5 | excedente há 15/30 s
+2026-12-05 14:23:20 INFO queued=0 running=0 total=0 meta=1 atual=5 | excedente há 21/30 s
+2026-12-05 14:23:25 INFO queued=0 running=0 total=0 meta=1 atual=5 | excedente há 26/30 s
+2026-12-05 14:23:31 INFO parada solicitada: efd6531ee3c9 (docker stop --timeout 180)
+2026-12-05 14:23:33 INFO container efd6531ee3c9 saiu com código 0 após 2.1 s
+2026-12-05 14:23:33 INFO container efd6531ee3c9 removido
+2026-12-05 14:23:33 INFO queued=0 running=0 total=0 meta=1 atual=5 | desceu 5 -> 4 (removido calango-workers-airflow-worker-5 / efd6531ee3c9)
+2026-12-05 14:23:38 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 0/30 s
+2026-12-05 14:23:43 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 5/30 s
+2026-12-05 14:23:48 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 10/30 s
+2026-12-05 14:23:53 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 15/30 s
+2026-12-05 14:23:59 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 21/30 s
+2026-12-05 14:24:04 INFO queued=0 running=0 total=0 meta=1 atual=4 | excedente há 26/30 s
+2026-12-05 14:24:09 INFO parada solicitada: dd4c30f8650f (docker stop --timeout 180)
+2026-12-05 14:24:12 INFO container dd4c30f8650f saiu com código 0 após 2.6 s
+2026-12-05 14:24:12 INFO container dd4c30f8650f removido
+2026-12-05 14:24:12 INFO queued=0 running=0 total=0 meta=1 atual=4 | desceu 4 -> 3 (removido calango-workers-airflow-worker-4 / dd4c30f8650f)
+2026-12-05 14:24:17 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 0/30 s
+2026-12-05 14:24:22 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 5/30 s
+2026-12-05 14:24:27 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 10/30 s
+2026-12-05 14:24:32 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 15/30 s
+2026-12-05 14:24:37 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 21/30 s
+2026-12-05 14:24:42 INFO queued=0 running=0 total=0 meta=1 atual=3 | excedente há 26/30 s
+2026-12-05 14:24:48 INFO parada solicitada: d276b233dde7 (docker stop --timeout 180)
+2026-12-05 14:24:50 INFO container d276b233dde7 saiu com código 0 após 2.1 s
+2026-12-05 14:24:50 INFO container d276b233dde7 removido
+2026-12-05 14:24:50 INFO queued=0 running=0 total=0 meta=1 atual=3 | desceu 3 -> 2 (removido calango-workers-airflow-worker-3 / d276b233dde7)
+2026-12-05 14:24:55 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 0/30 s
+2026-12-05 14:25:00 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 5/30 s
+2026-12-05 14:25:05 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 10/30 s
+2026-12-05 14:25:10 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 15/30 s
+2026-12-05 14:25:16 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 21/30 s
+2026-12-05 14:25:21 INFO queued=0 running=0 total=0 meta=1 atual=2 | excedente há 26/30 s
+2026-12-05 14:25:26 INFO parada solicitada: dd5830b6d1e8 (docker stop --timeout 180)
+2026-12-05 14:25:28 INFO container dd5830b6d1e8 saiu com código 0 após 2.0 s
+2026-12-05 14:25:28 INFO container dd5830b6d1e8 removido
+2026-12-05 14:25:28 INFO queued=0 running=0 total=0 meta=1 atual=2 | desceu 2 -> 1 (removido calango-workers-airflow-worker-2 / dd5830b6d1e8)
+2026-12-05 14:25:33 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:25:38 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:25:43 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:25:49 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:25:54 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:25:59 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:04 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:09 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:14 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:19 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:24 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:30 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:35 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:40 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:45 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:50 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:26:55 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:00 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:05 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:11 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:16 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:21 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:26 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:31 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:36 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:41 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:46 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:52 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:27:57 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:02 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:07 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:12 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:17 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:22 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:28 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:33 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:38 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:43 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:48 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:53 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:28:58 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:03 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:09 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:14 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:19 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:24 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:29 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:34 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:39 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:45 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:50 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:29:55 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:00 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:05 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:10 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:15 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:20 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:26 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:31 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:36 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:41 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:46 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:51 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:30:56 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:01 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:07 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:12 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:17 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:22 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:27 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:32 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:37 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:43 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:48 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:53 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:31:58 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:03 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:08 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:13 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:18 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:24 INFO queued=0 running=0 total=0 meta=1 atual=1 | manter
+2026-12-05 14:32:27 INFO controlador interrompido pelo operador

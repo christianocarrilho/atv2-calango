@@ -1,0 +1,30 @@
+[2026-12-05 14:18:02 -03] $ docker exec calango-postgres psql -U airflow -d calango -c "select 'users' tabela, count(*) from users union all select 'products', count(*) from products union all select 'carts', count(*) from carts"
+  tabela  | count 
+----------+-------
+ users    |    10
+ products |    20
+ carts    |     7
+(3 rows)
+
+
+[2026-12-05 14:18:02 -03] $ docker exec calango-postgres psql -U airflow -d calango -c "select run_id, count(*) from (select run_id from users union all select run_id from products union all select run_id from carts) t group by run_id"
+     run_id     | count 
+----------------+-------
+ etapa1_3_fixos |    37
+(1 row)
+
+
+[2026-12-05 14:18:02 -03] $ docker exec calango-postgres psql -U airflow -d airflow -c "select run_id, task_id, state, hostname, try_number, to_char(start_date at time zone 'America/Sao_Paulo','HH24:MI:SS') inicio, to_char(end_date at time zone 'America/Sao_Paulo','HH24:MI:SS') fim from task_instance where dag_id='captura_fakestore' order by run_id, start_date"
+                run_id                |      task_id      |  state  | hostname | try_number |  inicio  |   fim    
+--------------------------------------+-------------------+---------+----------+------------+----------+----------
+ etapa1_3_fixos                       | capturar_carts    | success | worker-3 |          1 | 14:17:02 | 14:17:24
+ etapa1_3_fixos                       | capturar_products | success | worker-1 |          1 | 14:17:02 | 14:17:30
+ etapa1_3_fixos                       | capturar_users    | success | worker-2 |          1 | 14:17:03 | 14:17:25
+ etapa1_3_fixos                       | consolidar        | success | worker-3 |          1 | 14:17:31 | 14:17:31
+ scheduled__2026-12-05T16:00:00+00:00 | capturar_carts    | success | worker-3 |          1 | 14:16:59 | 14:17:02
+ scheduled__2026-12-05T16:00:00+00:00 | capturar_users    | success | worker-1 |          1 | 14:16:59 | 14:17:02
+ scheduled__2026-12-05T16:00:00+00:00 | capturar_products | success | worker-2 |          1 | 14:16:59 | 14:17:02
+ scheduled__2026-12-05T16:00:00+00:00 | consolidar        | success | worker-3 |          1 | 14:17:25 | 14:17:25
+(8 rows)
+
+
