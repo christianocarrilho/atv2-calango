@@ -1,9 +1,15 @@
-# Ensaio de duas horas · Airflow distribuído
+# Ensaio complementar de duas horas · Airflow distribuído
 
 **Calango Investimentos · Atividade 02**  
 **Aluno:** Christiano Henrique Carrilho Lopes da Silva · **Matrícula:** 262987
 
 > Janela de observação em America/Sao_Paulo de 14:13:50 a 16:13:50 de 29/11/2026. A coleta final dos resultados terminou às 16:14:03. A base iniciou com um worker. A escala permaneceu automática durante o ensaio.
+
+## Por que fiz este ensaio
+
+O enunciado descreve uma Black Friday com volume oito vezes maior que o normal, concentrado entre 20h e 23h. Com dois workers fixos, houve tasks esperando mais de uma hora na fila. A partir desse problema, decidi acrescentar duas horas de observação para testar três situações: picos sucessivos, demanda próxima do limite de cinco workers por um período sustentado e retorno a uma réplica depois da retirada da carga.
+
+Este anexo complementa o teste de cinco execuções simultâneas documentado no relatório principal. As duas horas foram uma janela escolhida para observar essas transições em laboratório. A carga foi simulada e a fase sustentada ocupou 54 minutos da janela.
 
 ## 1. Como a carga foi aplicada
 
@@ -29,10 +35,10 @@ Os tempos da tabela usam a conclusão do disparo do lote como referência e a pr
 
 | Período | Runs | Runs em sucesso | Fila mediana | Fila p95 | Execução p95 |
 |---|---:|---:|---:|---:|---:|
-| Pico no minuto 3 | 3 | 3 | 11.2 s | 32.6 s | 21.4 s |
-| Pico no minuto 22 | 5 | 5 | 16.8 s | 54.2 s | 21.2 s |
-| Pico no minuto 41 | 6 | 6 | 13.7 s | 64.2 s | 26.2 s |
-| Carga sustentada | 148 | 148 | 18.3 s | 55.1 s | 35.8 s |
+| Pico no minuto 3 | 3 | 3 | 11,2 s | 32,6 s | 21,4 s |
+| Pico no minuto 22 | 5 | 5 | 16,8 s | 54,2 s | 21,2 s |
+| Pico no minuto 41 | 6 | 6 | 13,7 s | 64,2 s | 26,2 s |
+| Carga sustentada | 148 | 148 | 18,3 s | 55,1 s | 35,8 s |
 
 A espera na fila é a diferença entre o registro de enfileiramento e o início da task. O tempo de execução vai do início ao fim da task. O p95 indica o limite observado para pelo menos 95% das amostras disponíveis.
 
@@ -40,7 +46,7 @@ A espera na fila é a diferença entre o registro de enfileiramento e o início 
 - Estados das tasks: **success 648**.
 - Tentativas registradas: tentativa 1: 648.
 - Limites observados: **1 a 5 workers**, até **14 tasks enfileiradas** e **6 runs do ensaio pendentes**.
-- Durante a janela sustentada, o Docker registrou **cinco workers em aproximadamente 99.8% do tempo**. Em **80.4% das amostras** dessa janela, havia cinco tasks em execução e fila positiva, com cinco workers. O controle registrou 4 ações de subida e 16 de descida no ensaio.
+- Durante a janela sustentada, o Docker registrou **cinco workers em aproximadamente 99,8% do tempo**. Em **80,4% das amostras** dessa janela, havia cinco tasks em execução e fila positiva, com cinco workers. O controle registrou 4 ações de subida e 16 de descida no ensaio.
 
 ### Capturas concluídas por worker
 
@@ -66,25 +72,27 @@ A espera na fila é a diferença entre o registro de enfileiramento e o início 
 
 ## 4. Análise final
 
-Na primeira hora, os três picos atingiram cinco réplicas em 5–6 s na contagem do Docker e voltaram a uma em 3 min 07 s a 4 min 03 s após cada disparo. O retorno mais longo ocorreu no lote de seis runs, que também simulou cinco segundos adicionais em cada captura. Ao longo do ensaio, a mediana da espera em fila foi **16.9 s** e o p95 foi **55.1 s**. O teto de cinco workers limita a vazão quando há mais de cinco tasks prontas simultaneamente. Nessa situação, o trabalho excedente espera um slot.
+Na primeira hora, os três picos atingiram cinco réplicas em 5–6 s na contagem do Docker e voltaram a uma em 3 min 07 s a 4 min 03 s após cada disparo. O retorno mais longo ocorreu no lote de seis runs, que também simulou cinco segundos adicionais em cada captura. Ao longo do ensaio, a mediana da espera em fila foi **16,9 s** e o p95 foi **55,1 s**. O teto de cinco workers limita a vazão quando há mais de cinco tasks prontas simultaneamente. Nessa situação, o trabalho excedente espera um slot.
 
-Na segunda hora, 148 runs produziram 444 capturas bem-sucedidas, distribuídas de forma equilibrada entre cinco workers, com 88 ou 89 capturas por worker. Hostnames distintos podem corresponder a réplicas substituídas em momentos diferentes. A análise de capacidade simultânea usa a contagem do Docker na série temporal. Nessa fase, a fila chegou a **11 tasks** e o p95 de espera foi **55.1 s**. A carga oferecida foi de 444 capturas de 35 s em cerca de 3.182 s, ou seja, **4,9 segundos de trabalho por segundo para uma capacidade de 5**, e as tasks ocuparam **96% dos cinco slots**. Com o sistema operando a cerca de 98% do teto, a espera observada é a esperada para uma fila nessa utilização. A fila permaneceu limitada porque a carga ficou ligeiramente abaixo da capacidade. O limite de oito runs pendentes não chegou a ser atingido: o máximo observado foi de **6 runs pendentes**, tanto no ensaio inteiro quanto na carga sustentada.
+Na segunda hora, 148 runs produziram 444 capturas bem-sucedidas, distribuídas de forma equilibrada entre cinco workers, com 88 ou 89 capturas por worker. Hostnames distintos podem corresponder a réplicas substituídas em momentos diferentes. A análise de capacidade simultânea usa a contagem do Docker na série temporal. Nessa fase, a fila chegou a **11 tasks** e o p95 de espera foi **55,1 s**. As 444 capturas representam 15,540 segundos de processamento simulado. Divididos pela janela de 54 minutos, equivalem a cerca de **4,8 slots de carga oferecida**, diante do teto de cinco. As amostras registraram em média **95,5% dos cinco slots ocupados**. O limite de oito runs pendentes não chegou a ser atingido: o máximo observado foi de **6 runs pendentes**, tanto no ensaio inteiro quanto na carga sustentada.
 
 Ao fim da janela, havia **um worker e nenhuma task enfileirada ou em execução**. Os registros de medição, disparo ou controlador com erro somaram **0**. A primeira amostra com um worker e demanda zero foi observada **2 min 58 s após a janela de carga sustentada**. Os intervalos e a latência medidos incluem o tempo artificial por captura e as condições deste ambiente local. O ensaio não reproduz a duração nem o volume real da Black Friday.
 
-### 4.1 Custo em relação a cinco workers fixos
+### 4.1 Tempo de réplica em relação a cinco workers fixos
 
-O ganho da escala automática está no tempo de máquina, não na vazão. Integrando a contagem do Docker em `amostras.csv`, o ambiente teve em média **3,12 workers** nas duas horas, o que corresponde a **62%** do tempo de cinco workers fixos. Na primeira hora, com picos curtos, a média foi de **1,51 worker**, cerca de **30%**. A vazão é praticamente a mesma de cinco fixos: a diferença é a partida a frio, já que as réplicas novas executaram a primeira task de **8 a 9 s** após cada decisão de subida. Uma comparação com dois workers fixos não foi feita porque, com 4,9 segundos de trabalho por segundo e apenas dois slots, a fila cresceria sem limite. Esse resultado se deduz da conta, sem precisar de ensaio.
+Integrando a contagem de réplicas em `amostras.csv`, o controlador manteve em média **3,12 workers** nas duas horas e **1,51 worker** na primeira hora. Isso equivale a cerca de **38% menos tempo de réplica** em duas horas e **70% menos** na primeira hora, em relação a manter cinco workers ligados pelo mesmo período. Custos monetários e diferenças de vazão exigiriam medições próprias.
+
+As novas réplicas iniciaram sua primeira task cerca de **8 a 9 s** após cada registro de subida. Sob a carga sustentada oferecida, dois slots seriam insuficientes para acompanhar o ritmo dos lotes. Em um ensaio finito, a fila acumulada levaria mais tempo para esvaziar. A magnitude dessa diferença ficou fora da medição.
 
 ### 4.2 Comportamento do controlador
 
-O log registra 4 subidas e 16 descidas, exatamente 1 → 5 → 1 em cada um dos quatro episódios, sem oscilação e sem nenhuma descida durante a carga sustentada. As 16 remoções escolheram réplicas ociosas e cada uma saiu em cerca de 2 s com código 0. A limitação declarada no plano (subida bloqueada enquanto uma parada espera até 180 s) não chegou a ocorrer.
+O log registra 4 subidas e 16 descidas, exatamente 1 → 5 → 1 em cada um dos quatro episódios, sem oscilação e sem nenhuma descida durante a carga sustentada. As 16 remoções escolheram réplicas ociosas e cada uma saiu em 1,9 a 2,5 s com código 0. A limitação declarada no plano (subida bloqueada enquanto uma parada espera até 180 s) não chegou a ocorrer.
 
 ### 4.3 Evoluções possíveis
 
-- **Prioridade da `consolidar`.** A task dura cerca de 0,07 s, mas espera em mediana cerca de 10 s na fila atrás de capturas de runs mais novas, o que contribui para a duração mediana de 91 s por run, para 35 s de trabalho útil. Uma prioridade maior para a `consolidar` encurtaria o tempo de cada run sem alterar a vazão.
-- **Descida mais rápida após picos curtos.** Hoje a volta a um worker leva cerca de 3 min, uma réplica por janela de 30 s (decisão D4). Remover várias réplicas ociosas de uma vez encurtaria esse tempo, ao custo de um log menos detalhado da redução.
-- **Teto de cinco workers.** É o único gargalo observado sob carga sustentada. O limite segue o enunciado.
+- **Prioridade da `consolidar`.** A task dura cerca de 0,07 s, mas espera em mediana cerca de 10 s na fila atrás de capturas de runs mais novas, o que contribui para a duração mediana de 83,9 s por run na fase sustentada, do início ao fim da run. Aumentar a prioridade de `consolidar` pode reduzir o tempo até a conclusão da run. O efeito sobre as capturas que também disputam slots precisaria ser medido.
+- **Descida mais rápida após picos curtos.** Hoje a volta a um worker leva cerca de 3 min, uma réplica por janela de 30 s (decisão D4). Remover várias réplicas ociosas de uma vez encurtaria esse tempo, com menos tempo para observar se a demanda volta entre remoções.
+- **Teto de cinco workers.** Limitou a capacidade quando as cinco tasks em execução conviviam com fila. O limite segue o enunciado.
 
 ## 5. Evidências visuais
 
@@ -95,10 +103,6 @@ O log registra 4 subidas e 16 descidas, exatamente 1 → 5 → 1 em cada um dos 
 ![Capacidade online no Flower durante o pico curto.](03-flower-pico.png)
 
 *Capacidade online no Flower durante o pico curto.*
-
-![Capacidade online no Flower durante o período de carga sustentada.](105-flower-carga.png)
-
-*Capacidade online no Flower durante o período de carga sustentada.*
 
 ![Capacidade online no Flower durante o pico curto.](22-flower-pico.png)
 
@@ -117,6 +121,10 @@ O log registra 4 subidas e 16 descidas, exatamente 1 → 5 → 1 em cada um dos 
 *Capacidade online no Flower durante o período de carga sustentada.*
 
 ![Capacidade online no Flower durante o período de carga sustentada.](90-flower-carga.png)
+
+*Capacidade online no Flower durante o período de carga sustentada.*
+
+![Capacidade online no Flower durante o período de carga sustentada.](105-flower-carga.png)
 
 *Capacidade online no Flower durante o período de carga sustentada.*
 
