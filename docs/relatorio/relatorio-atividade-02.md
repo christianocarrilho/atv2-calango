@@ -18,7 +18,7 @@ Execução completa em 05/12/2026, das 14:13 às 14:32 (America/Sao_Paulo), num 
 
 **Como as evidências foram produzidas.** Os prints de terminal são **capturas reais da janela do Terminal.app** do macOS: cada comando rodou de verdade numa janela do Terminal, com `TZ=America/Sao_Paulo` e o horário no cabeçalho de cada comando e no prompt, e a janela foi capturada com `screencapture -l <id da janela> -o` logo depois. Quando a saída não ocupa a janela toda, o espaço vazio abaixo do prompt foi recortado da imagem. O controlador de escala rodou numa janela própria do Terminal durante toda a etapa 8, e ela foi capturada durante e depois do pico. A saída de cada janela também foi gravada (via `tee`) em `evidencias-final/`, com o mesmo nome dos prints. Os prints do Airflow e do Flower foram capturados durante cada etapa, com o Google Chrome em modo headless (Playwright). O login no Airflow usou o admin local do `airflow-scheduler/.env`, e a senha não aparece em nenhum print, log ou arquivo. Nos comandos, `airflow_api` é um atalho local que chama a API REST do Airflow (`http://127.0.0.1:8080/api/v1`) com o mesmo admin do `.env`.
 
-As saídas do primeiro ensaio, realizado em 29/11/2026, estão em `evidencias/`. Os registros do ensaio complementar do mesmo dia estão em `ensaio-duas-horas/`.
+Os registros do ensaio complementar de 29/11/2026 estão em `ensaio-duas-horas/`.
 
 ## 1. Arquitetura e versões
 

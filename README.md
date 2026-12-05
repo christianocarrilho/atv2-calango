@@ -1,5 +1,7 @@
 # Atividade 02 · Airflow distribuído
 
+**Autor:** Christiano Henrique Carrilho Lopes da Silva · **Código de pessoa:** 1691353 · **Matrícula:** 262987
+
 A Calango Investimentos precisa manter as coletas em dia quando a fila cresce. Este projeto usa **Airflow 2.10.3 com CeleryExecutor** para coletar usuários, produtos e carrinhos da FakeStore API em paralelo e gravá-los no PostgreSQL. Um controlador ajusta a capacidade de **1 a 5 workers** conforme a quantidade de tasks enfileiradas e em execução.
 
 - [Relatório da Atividade 02 (PDF)](docs/relatorio/relatorio-atividade-02.pdf)
@@ -98,4 +100,14 @@ Em outro terminal, longe da virada da hora para facilitar a leitura do pico, dis
 python3 scripts/disparar_pico.py --runs 5 --tempo 20
 ```
 
-Acompanhe o Flower, o Grid do Airflow e o log `autoscaler/controlador.log`. O [plano de implementação](docs/implementacao/plano-final-atividade-02.md) detalha a política de escala e as evidências de cada etapa.
+Acompanhe o Flower, o Grid do Airflow e o log `autoscaler/controlador.log`.
+
+## Uso de IA
+
+Este trabalho foi feito com a ajuda de modelos de IA, sob a minha supervisão. Usei o Claude (Anthropic) e o Codex (OpenAI) como assistentes.
+
+- **Planejamento:** o Claude e o Codex escreveram, cada um, uma proposta de plano. Depois revisaram um plano único em rodadas: eu repassava os comentários de um para o outro e decidia os pontos em aberto.
+- **Implementação e ensaios:** o Claude escreveu o código (compose, DAG, controlador de escala e script de pico), rodou os ensaios no meu computador, capturou os prints e as saídas de terminal e redigiu o relatório.
+- **Meu papel:** defini o escopo e as prioridades, tomei as decisões de arquitetura e de escala, acompanhei a execução, revisei os resultados e aprovei cada mudança antes do merge.
+
+A responsabilidade pelo conteúdo entregue é minha. Os números e as evidências do relatório vêm de execuções reais do ambiente descrito acima.

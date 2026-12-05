@@ -1,5 +1,0 @@
-# 12:45:22 (host)
-calango-workers-airflow-worker-1 e487da6f0fa8 Up 6 minutes (healthy)
-e487da6f0fa8 calango-workers-airflow-worker-1 Up 6 minutes (healthy)
-->  celery@e487da6f0fa8: OK
-1 node online.

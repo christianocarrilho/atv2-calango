@@ -1,4 +1,0 @@
-NAME               IMAGE                   COMMAND                  SERVICE            CREATED                  STATUS                                     PORTS
-calango-worker-1   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker-1   Less than a second ago   Up Less than a second (health: starting)   8080/tcp
-calango-worker-2   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker-2   Less than a second ago   Up Less than a second (health: starting)   8080/tcp
-calango-worker-3   apache/airflow:2.10.3   "/usr/bin/dumb-init …"   airflow-worker-3   Less than a second ago   Up Less than a second (health: starting)   8080/tcp
