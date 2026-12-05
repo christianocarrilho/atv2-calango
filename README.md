@@ -96,4 +96,4 @@ Em outro terminal, longe da virada da hora para facilitar a leitura do pico, dis
 python3 scripts/disparar_pico.py --runs 5 --tempo 20
 ```
 
-Acompanhe o Flower, o Grid do Airflow e o log `autoscaler/controlador.log`. O [plano de implementação](docs/implementacao/plano-final-atividade-02.md) detalha a política de escala e as evidências de cada etapa.
+Acompanhe o Flower, o Grid do Airflow e o log `autoscaler/controlador.log`.
