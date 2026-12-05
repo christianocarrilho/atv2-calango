@@ -5,7 +5,7 @@
 A Calango Investimentos precisa manter as coletas em dia quando a fila cresce. Este projeto usa **Airflow 2.10.3 com CeleryExecutor** para coletar usuários, produtos e carrinhos da FakeStore API em paralelo e gravá-los no PostgreSQL. Um controlador ajusta a capacidade de **1 a 5 workers** conforme a quantidade de tasks enfileiradas e em execução.
 
 - [Relatório da Atividade 02 (PDF)](docs/relatorio/relatorio-atividade-02.pdf)
-- [Relatório do ensaio de duas horas (PDF)](docs/relatorio/ensaio-duas-horas/relatorio-ensaio-duas-horas.pdf)
+- [Anexo complementar · ensaio de duas horas (PDF)](docs/relatorio/ensaio-duas-horas/relatorio-ensaio-duas-horas.pdf)
 
 ## O que foi demonstrado
 
@@ -16,9 +16,11 @@ Execução completa de 05/12/2026, das 14:13 às 14:32 (America/Sao_Paulo), em a
 | **3 workers fixos** | Run `etapa1_3_fixos`: as três capturas rodaram simultaneamente em `worker-1`, `worker-2` e `worker-3`, na tentativa 1. As tabelas receberam 10 usuários, 20 produtos e 7 carrinhos. Depois, os três containers foram removidos com o núcleo no ar. |
 | **Workers dinâmicos de 5 para 2** | Com 5 réplicas, a run `etapa3_dinamico_5` usou três réplicas diferentes. A redução para 2 preservou os IDs e o uptime do núcleo e das réplicas `54588b88afda` e `d6ddea79ed12`, e removeu as outras três. |
 | **Remoção com uma captura ativa** | A parada de `d6ddea79ed12` foi solicitada às 14:20:21, com `capturar_users` em execução. A captura terminou com sucesso na tentativa 1 às 14:20:32, e o worker saiu com código 0 às 14:20:35. |
-| **Escala automática de 1 a 5 workers** | Cinco runs simultâneas disparadas às 14:21:56. O controlador subiu de 1 para 5 às 14:21:58, e as quatro réplicas novas executaram 12 das 15 capturas. As 20 tasks terminaram em sucesso na tentativa 1, e a capacidade desceu uma réplica por vez até 1, entre 14:23:33 e 14:25:28. |
+| **Escala automática de 1 a 5 workers** | Cinco runs simultâneas disparadas às 14:21:56. O controlador registrou a expansão de 1 para 5 às 14:21:58. As quatro réplicas novas começaram a executar capturas às 14:22:06 e fizeram 12 das 15 capturas. As 20 tasks terminaram em sucesso na tentativa 1, e a capacidade desceu uma réplica por vez até 1, entre 14:23:33 e 14:25:28. |
 
-## Ensaio de duas horas
+## Ensaio complementar de duas horas
+
+O caso da Black Friday motivou uma pergunta além do pico obrigatório: como a escala se comporta quando os picos se repetem e a demanda fica alta por mais tempo? O ensaio adicional alternou picos curtos, carga sustentada e uma janela para observar o retorno à capacidade mínima.
 
 ![Gráfico do ensaio de duas horas com três picos curtos, uma fase sustentada com cinco workers e retorno a um worker](docs/relatorio/ensaio-duas-horas/capacidade-e-demanda.png)
 

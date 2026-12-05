@@ -4,14 +4,28 @@
 
 Execução completa em 05/12/2026, das 14:13 às 14:32 (America/Sao_Paulo), num ambiente limpo: volume do PostgreSQL recriado, sem runs anteriores. Todos os horários deste relatório estão em America/Sao_Paulo (UTC-3).
 
+## Guia de leitura
+
+| O que foi verificado | Resultado e onde conferir |
+|---|---|
+| Coleta e paralelismo | 10 usuários, 20 produtos e 7 carrinhos no PostgreSQL. As três capturas se sobrepuseram em workers distintos (seção 5). |
+| Topologia e escala manual | Núcleo e workers sobem separadamente. Os três workers fixos são removidos. Na configuração dinâmica, a redução de cinco para dois preserva os serviços mantidos (seções 3–8). |
+| Parada graciosa | A captura em andamento termina na primeira tentativa antes da saída da réplica (seção 9). |
+| Política automática e pico | Cinco runs simultâneas, 20 tasks em sucesso na primeira tentativa e capacidade de 1 → 5 → 1 (seções 10–11). |
+| DAG e agendamento | TaskFlow, XComs pequenos e horário de São Paulo configurados na DAG. Execuções agendadas confirmadas no Airflow (seções 1 e 12). |
+
+**Ensaio complementar.** O caso da Calango relata que, na Black Friday, a demanda chegou a oito vezes o normal e dois workers fixos deixaram tasks mais de uma hora na fila. Por iniciativa própria, fiz um ensaio de duas horas para observar como a escala se comporta com picos repetidos, carga sustentada e retorno à ociosidade. A demonstração pedida no enunciado está na seção 11. A metodologia e os resultados adicionais estão no anexo [Ensaio complementar de duas horas](ensaio-duas-horas/relatorio-ensaio-duas-horas.pdf).
+
 **Como as evidências foram produzidas.** Os prints de terminal são **capturas reais da janela do Terminal.app** do macOS: cada comando rodou de verdade numa janela do Terminal, com `TZ=America/Sao_Paulo` e o horário no cabeçalho de cada comando e no prompt, e a janela foi capturada com `screencapture -l <id da janela> -o` logo depois. Quando a saída não ocupa a janela toda, o espaço vazio abaixo do prompt foi recortado da imagem. O controlador de escala rodou numa janela própria do Terminal durante toda a etapa 8, e ela foi capturada durante e depois do pico. A saída de cada janela também foi gravada (via `tee`) em `evidencias-final/`, com o mesmo nome dos prints. Os prints do Airflow e do Flower foram capturados durante cada etapa, com o Google Chrome em modo headless (Playwright). O login no Airflow usou o admin local do `airflow-scheduler/.env`, e a senha não aparece em nenhum print, log ou arquivo. Nos comandos, `airflow_api` é um atalho local que chama a API REST do Airflow (`http://127.0.0.1:8080/api/v1`) com o mesmo admin do `.env`.
 
-As evidências do ensaio de 29/11/2026, com carga sustentada por duas horas, estão em `ensaio-duas-horas/`.
+Os registros do ensaio complementar de 29/11/2026 estão em `ensaio-duas-horas/`.
 
 ## 1. Arquitetura e versões
 
-- **Núcleo (Máquina 1)**, projeto `calango-scheduler`: PostgreSQL 13 (metadados do Airflow e banco `calango`), Redis 7.2 (broker), `airflow-init`, scheduler, webserver e Flower. Cria a rede `calango-scheduler_airflow-net`. Webserver e Flower publicados só em `127.0.0.1`.
-- **Workers (Máquina 2)**, projeto `calango-workers`: 3 workers fixos (`worker-1..3`) em `docker-compose-workers.yaml`, ou um serviço `airflow-worker` replicável em `docker-compose-workers-dynamic.yaml`. Usam a rede do núcleo como externa.
+O laboratório usa dois projetos Docker Compose no mesmo host, com uma rede Docker compartilhada.
+
+- **Núcleo**, projeto `calango-scheduler`: PostgreSQL 13 (metadados do Airflow e banco `calango`), Redis 7.2 (broker), `airflow-init`, scheduler, webserver e Flower. Cria a rede `calango-scheduler_airflow-net`. Webserver e Flower publicados só em `127.0.0.1`.
+- **Workers**, projeto `calango-workers`: 3 workers fixos (`worker-1..3`) em `docker-compose-workers.yaml`, ou um serviço `airflow-worker` replicável em `docker-compose-workers-dynamic.yaml`. Usam a rede do núcleo como externa.
 - **Controlador de escala** no host: `autoscaler/controlador.py`, Python padrão + Docker CLI.
 - Imagem `apache/airflow:2.10.3` (provider Celery 3.8.3), `CeleryExecutor`, sem build próprio.
 
@@ -19,7 +33,7 @@ Configuração dos workers (bloco comum dos dois arquivos): `worker_concurrency=
 
 DAG `captura_fakestore`: TaskFlow com três capturas independentes (`capturar_users`, `capturar_products`, `capturar_carts`) → `consolidar`. XCom via `return` com `{"recurso", "registros", "worker"}`. `start_date` com `pendulum` em `America/Sao_Paulo`, `catchup=False`, `schedule="@hourly"`, `max_active_runs=5`, `execution_timeout=2 min` e parâmetro `tempo_processamento_s`. Gravação no banco `calango` com `INSERT … ON CONFLICT (id) DO UPDATE`.
 
-**`retries=0` é intencional.** Sem novas tentativas, qualquer perda de trabalho durante a escala apareceria como task em `failed`. Todas as tasks deste relatório terminaram em `success` na tentativa 1, sem reexecução.
+**`retries=0` é intencional.** A configuração desativa as novas tentativas da DAG para facilitar a verificação de falhas durante o ensaio. Todas as tasks documentadas terminaram em `success` na tentativa 1.
 
 **Fonte da distribuição.** Quem executou cada task vem do Airflow: coluna `hostname` da task instance e XCom das capturas. Os contadores do Flower são só evidência visual de workers online e podem divergir. No print do pico, por exemplo, o worker `d6ddea79ed12`, removido na etapa 7, aparece `Offline` com `Active 1`, embora o Airflow registre a task dele concluída.
 
@@ -189,13 +203,15 @@ DAG `captura_fakestore`: TaskFlow com três capturas independentes (`capturar_us
 | Controlador em container com o socket do Docker | Acesso equivalente a root, sem ganho para a atividade. |
 | KEDA + Kubernetes | Referência de produção com a mesma fórmula, mas troca a plataforma da disciplina. |
 
+**Referências da abordagem.** A fórmula foi adaptada da [documentação do chart do Airflow com KEDA](https://airflow.apache.org/docs/helm-chart/stable/keda.html). O controlador usa o [endpoint de listagem em lote do Airflow 2.10.3](https://github.com/apache/airflow/blob/2.10.3/airflow/api_connexion/endpoints/task_instance_endpoint.py) para obter os estados e hostnames.
+
 ## 11. Etapa 8 · Pico (Black Friday) com escala automática
 
 **Objetivo:** com 1 réplica e o controlador ligado, criar 5 runs simultâneas de 20 s por captura e observar a capacidade subir no pico e descer depois, sem tasks com falha.
 
 **Comandos:** `docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml up -d --no-recreate --scale airflow-worker=1`, `python3 autoscaler/controlador.py` numa janela do Terminal e `python3 scripts/disparar_pico.py --runs 5 --tempo 20` em outra, às 14:21:55, longe da virada da hora.
 
-**Antes do pico**
+### Antes do pico
 
 ![Uma réplica antes do pico](prints/08-inicio-1-replica.png)
 
@@ -203,7 +219,7 @@ DAG `captura_fakestore`: TaskFlow com três capturas independentes (`capturar_us
 
 ![Disparo das 5 runs](prints/08-disparo-pico.png)
 
-**Durante o pico**
+### Durante o pico
 
 ![Janela do controlador: subiu 1 → 5](prints/08-controlador-pico.png)
 
@@ -213,7 +229,7 @@ DAG `captura_fakestore`: TaskFlow com três capturas independentes (`capturar_us
 
 ![Grid com as 5 runs em execução](prints/08-airflow-grid-pico.png)
 
-**Depois do pico**
+### Depois do pico
 
 ![Janela do controlador: descida 5 → 1](prints/08-controlador-fim.png)
 
@@ -243,8 +259,8 @@ DAG `captura_fakestore`: TaskFlow com três capturas independentes (`capturar_us
 | 14:22:06 | As 4 réplicas novas começam a executar capturas |
 | 14:22:08 | `queued=10 running=5`: 5 workers ocupados e fila ainda com 10 tasks |
 | 14:22:15 | `ps` com 5 réplicas `healthy` e 15 tasks na fila ou em execução; Flower com 5 online (14:22:21); Grid com 5 runs em execução (14:22:26) |
-| 14:23:01–14:23:10 | As 5 runs terminam em `success` |
 | 14:23:00 | Primeiro ciclo com capacidade excedente (`meta=4 atual=5`) |
+| 14:23:01–14:23:10 | As 5 runs terminam em `success` |
 | 14:23:33 | **desceu 5 → 4** (`efd6531ee3c9`, código 0 após 2,1 s) |
 | 14:24:12 | **desceu 4 → 3** (`dd4c30f8650f`, código 0 após 2,6 s) |
 | 14:24:50 | **desceu 3 → 2** (`d276b233dde7`, código 0 após 2,1 s) |
@@ -264,7 +280,7 @@ Entre 14:25:28 e 14:32:27 o controlador ficou ligado, só mantendo 1 réplica (`
 | dd5830b6d1e8 | criada no pico | 3 | 0 |
 | efd6531ee3c9 | criada no pico | 3 | 1 |
 
-**Resultado:** a capacidade subiu de 1 para 5 dois segundos após o disparo e voltou a 1 entre 14:23:33 e 14:25:28, uma réplica por vez, cada parada com código 0. As réplicas criadas no pico executaram 12 das 15 capturas enquanto o log ainda mostrava tasks `queued`. As 15 capturas de 20 s terminaram em cerca de 1 min 13 s (14:21:56–14:23:09), contra pelo menos 5 min (15 × 20 s) que um único worker levaria. O Grid e o Graph mostram as 5 runs sem tasks com falha.
+**Resultado.** O disparo das cinco runs terminou às 14:21:56. O controlador registrou a expansão de uma para cinco réplicas às 14:21:58. As quatro novas réplicas começaram a executar capturas às 14:22:06 e fizeram 12 das 15 capturas do pico. Todas as capturas terminaram em cerca de 1 min 13 s. Com um único worker e um slot, só os 15 intervalos de 20 s somariam pelo menos 5 min, um limite teórico para o mesmo lote. A capacidade voltou a uma réplica entre 14:23:33 e 14:25:28, com código 0 em cada parada. O Graph mostra as tasks de uma run representativa. O Grid e a consulta aos metadados confirmam que as cinco runs e suas 20 tasks terminaram em sucesso, na primeira tentativa.
 
 ## 12. Runs agendadas durante a sessão
 
@@ -276,17 +292,3 @@ Entre 14:25:28 e 14:32:27 o controlador ficou ligado, só mantendo 1 réplica (`
 A run das 15:00 rodou depois do fim das etapas, com o controlador já desligado e o ambiente em 1 réplica. As 4 tasks rodaram em `54588b88afda` (`tempo_processamento_s=0`), em `success` na tentativa 1. Nenhuma run `@hourly` caiu durante as etapas.
 
 ![Runs agendadas da sessão](prints/09-run-horaria-15h.png)
-
-## 13. Resumo
-
-| Exigência | Evidência nesta execução |
-|---|---|
-| Captura de users, products e carts no banco | 10 + 20 + 7 linhas no banco `calango` |
-| Paralelismo | Gantt da `etapa1_3_fixos`: 3 capturas simultâneas em `worker-1..3` |
-| 3 workers fixos | `ps` separado do núcleo, Flower com 3 online, Graph em sucesso |
-| Destruir os workers | `down`, filtro do projeto vazio, Flower com 3 Offline |
-| Dinâmico com 5 | 5 réplicas `healthy`, Flower com 5 online, capturas em 3 réplicas diferentes |
-| Reduzir para 2 sem derrubar serviços | Mesmos IDs e uptime antes e depois, 3 réplicas removidas |
-| Ajuste sem perda | Réplica parada com task `running`; task em `success`, tentativa 1 |
-| Escala automática 1 ↔ 5 | Janela e log do controlador 1 → 5 → 4 → 3 → 2 → 1, Flower com 1, 5 e 1 online |
-| Pico com ≥ 5 runs | 5 runs simultâneas, 20 tasks em `success`, tentativa 1 |
