@@ -1,16 +1,17 @@
-[2026-12-05 13:44:54 -03] $ awk '$2 >= "13:40:46"' autoscaler/controlador.log | grep -E 'iniciado|subiu|desceu|parada solicitada|saiu com'
-2026-12-05 13:40:46 INFO controlador iniciado: 1..5 workers, ciclo 5 s, janela de descida 30 s
-2026-12-05 13:40:52 INFO queued=14 running=1 total=15 meta=5 atual=1 | subiu 1 -> 5 | containers: 84fadcdda790,85d0eb2f76e4,e32104cbdeeb,e83d161e3835
-2026-12-05 13:42:29 INFO parada solicitada: e83d161e3835 (docker stop --timeout 180)
-2026-12-05 13:42:32 INFO container e83d161e3835 saiu com código 0 após 2.5 s
-2026-12-05 13:42:32 INFO queued=0 running=0 total=0 meta=1 atual=5 | desceu 5 -> 4 (removido calango-workers-airflow-worker-5 / e83d161e3835)
-2026-12-05 13:43:08 INFO parada solicitada: e32104cbdeeb (docker stop --timeout 180)
-2026-12-05 13:43:10 INFO container e32104cbdeeb saiu com código 0 após 1.9 s
-2026-12-05 13:43:10 INFO queued=0 running=0 total=0 meta=1 atual=4 | desceu 4 -> 3 (removido calango-workers-airflow-worker-4 / e32104cbdeeb)
-2026-12-05 13:43:46 INFO parada solicitada: 85d0eb2f76e4 (docker stop --timeout 180)
-2026-12-05 13:43:48 INFO container 85d0eb2f76e4 saiu com código 0 após 2.2 s
-2026-12-05 13:43:48 INFO queued=0 running=0 total=0 meta=1 atual=3 | desceu 3 -> 2 (removido calango-workers-airflow-worker-3 / 85d0eb2f76e4)
-2026-12-05 13:44:24 INFO parada solicitada: 84fadcdda790 (docker stop --timeout 180)
-2026-12-05 13:44:26 INFO container 84fadcdda790 saiu com código 0 após 2.0 s
-2026-12-05 13:44:26 INFO queued=0 running=0 total=0 meta=1 atual=2 | desceu 2 -> 1 (removido calango-workers-airflow-worker-2 / 84fadcdda790)
+[2026-12-05 14:32:33 -03] $ awk '$2 >= "14:21:42"' autoscaler/controlador.log | grep -E 'iniciado|subiu|desceu|parada solicitada|saiu com|interrompido|encerrado'
+2026-12-05 14:21:42 INFO controlador iniciado: 1..5 workers, ciclo 5 s, janela de descida 30 s
+2026-12-05 14:21:58 INFO queued=14 running=1 total=15 meta=5 atual=1 | subiu 1 -> 5 | containers: dd5830b6d1e8,d276b233dde7,dd4c30f8650f,efd6531ee3c9
+2026-12-05 14:23:31 INFO parada solicitada: efd6531ee3c9 (docker stop --timeout 180)
+2026-12-05 14:23:33 INFO container efd6531ee3c9 saiu com código 0 após 2.1 s
+2026-12-05 14:23:33 INFO queued=0 running=0 total=0 meta=1 atual=5 | desceu 5 -> 4 (removido calango-workers-airflow-worker-5 / efd6531ee3c9)
+2026-12-05 14:24:09 INFO parada solicitada: dd4c30f8650f (docker stop --timeout 180)
+2026-12-05 14:24:12 INFO container dd4c30f8650f saiu com código 0 após 2.6 s
+2026-12-05 14:24:12 INFO queued=0 running=0 total=0 meta=1 atual=4 | desceu 4 -> 3 (removido calango-workers-airflow-worker-4 / dd4c30f8650f)
+2026-12-05 14:24:48 INFO parada solicitada: d276b233dde7 (docker stop --timeout 180)
+2026-12-05 14:24:50 INFO container d276b233dde7 saiu com código 0 após 2.1 s
+2026-12-05 14:24:50 INFO queued=0 running=0 total=0 meta=1 atual=3 | desceu 3 -> 2 (removido calango-workers-airflow-worker-3 / d276b233dde7)
+2026-12-05 14:25:26 INFO parada solicitada: dd5830b6d1e8 (docker stop --timeout 180)
+2026-12-05 14:25:28 INFO container dd5830b6d1e8 saiu com código 0 após 2.0 s
+2026-12-05 14:25:28 INFO queued=0 running=0 total=0 meta=1 atual=2 | desceu 2 -> 1 (removido calango-workers-airflow-worker-2 / dd5830b6d1e8)
+2026-12-05 14:32:27 INFO controlador interrompido pelo operador
 

@@ -1,18 +1,18 @@
-[2026-12-05 13:35:15 -03] $ docker exec calango-worker-1 airflow config get-value celery task_acks_late
+[2026-12-05 14:16:16 -03] $ docker exec calango-worker-1 airflow config get-value celery task_acks_late
 /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:859 FutureWarning: section/key [core/sql_alchemy_conn] has been deprecated, you should use[database/sql_alchemy_conn] instead. Please update your `conf.get*` call to use the new name
 True
 
-[2026-12-05 13:35:16 -03] $ docker exec calango-worker-1 airflow config get-value celery worker_concurrency
+[2026-12-05 14:16:17 -03] $ docker exec calango-worker-1 airflow config get-value celery worker_concurrency
 /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:859 FutureWarning: section/key [core/sql_alchemy_conn] has been deprecated, you should use[database/sql_alchemy_conn] instead. Please update your `conf.get*` call to use the new name
 1
 
-[2026-12-05 13:35:17 -03] $ docker exec calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
+[2026-12-05 14:16:18 -03] $ docker exec calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
 /home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py:859 FutureWarning: section/key [core/sql_alchemy_conn] has been deprecated, you should use[database/sql_alchemy_conn] instead. Please update your `conf.get*` call to use the new name
 ->  celery@worker-1: OK
         pong
-->  celery@worker-3: OK
-        pong
 ->  celery@worker-2: OK
+        pong
+->  celery@worker-3: OK
         pong
 
 3 nodes online.

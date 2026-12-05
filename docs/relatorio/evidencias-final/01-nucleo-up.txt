@@ -1,6 +1,6 @@
-[2026-12-05 13:34:19 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml up -d
- Network calango-scheduler_airflow-net Creating 
+[2026-12-05 14:13:47 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml up -d
  Volume calango-scheduler_calango-postgres-db Creating 
+ Network calango-scheduler_airflow-net Creating 
  Volume calango-scheduler_calango-postgres-db Created 
  Network calango-scheduler_airflow-net Created 
  Container calango-postgres Creating 
@@ -12,9 +12,9 @@
  Container calango-flower Creating 
  Container calango-airflow-scheduler Creating 
  Container calango-airflow-webserver Creating 
- Container calango-airflow-scheduler Created 
  Container calango-flower Created 
  Container calango-airflow-webserver Created 
+ Container calango-airflow-scheduler Created 
  Container calango-postgres Starting 
  Container calango-redis Starting 
  Container calango-postgres Started 

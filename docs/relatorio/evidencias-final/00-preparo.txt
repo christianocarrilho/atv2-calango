@@ -1,16 +1,42 @@
-[2026-12-05 13:34:16 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml down
-time="2026-12-05T13:34:16-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
+[2026-12-05 14:13:38 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml down
+time="2026-12-05T14:13:38-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
 
-[2026-12-05 13:34:16 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml down
-time="2026-12-05T13:34:16-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
+[2026-12-05 14:13:38 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml down
+time="2026-12-05T14:13:38-03:00" level=warning msg="Warning: No resource found to remove for project \"calango-workers\"."
 
-[2026-12-05 13:34:16 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml down -v
+[2026-12-05 14:13:38 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml down -v
+ Container calango-flower Stopping 
+ Container calango-airflow-webserver Stopping 
+ Container calango-airflow-scheduler Stopping 
+ Container calango-flower Stopped 
+ Container calango-flower Removing 
+ Container calango-flower Removed 
+ Container calango-airflow-scheduler Stopped 
+ Container calango-airflow-scheduler Removing 
+ Container calango-airflow-scheduler Removed 
+ Container calango-airflow-webserver Stopped 
+ Container calango-airflow-webserver Removing 
+ Container calango-airflow-webserver Removed 
+ Container calango-airflow-init Stopping 
+ Container calango-airflow-init Stopped 
+ Container calango-airflow-init Removing 
+ Container calango-airflow-init Removed 
+ Container calango-postgres Stopping 
+ Container calango-redis Stopping 
+ Container calango-postgres Stopped 
+ Container calango-postgres Removing 
+ Container calango-postgres Removed 
+ Container calango-redis Stopped 
+ Container calango-redis Removing 
+ Container calango-redis Removed 
  Volume calango-scheduler_calango-postgres-db Removing 
+ Network calango-scheduler_airflow-net Removing 
  Volume calango-scheduler_calango-postgres-db Removed 
+ Network calango-scheduler_airflow-net Removed 
 
-[2026-12-05 13:34:17 -03] $ docker volume ls --filter name=calango
+[2026-12-05 14:13:41 -03] $ docker volume ls --filter name=calango
 DRIVER    VOLUME NAME
 
-[2026-12-05 13:34:17 -03] $ lsof -nP -iTCP:8080 -iTCP:5555 -sTCP:LISTEN; echo 'portas 8080/5555 livres (lsof sem saída)'
+[2026-12-05 14:13:41 -03] $ lsof -nP -iTCP:8080 -iTCP:5555 -sTCP:LISTEN; echo 'portas 8080/5555 livres (lsof sem saída)'
 portas 8080/5555 livres (lsof sem saída)
 

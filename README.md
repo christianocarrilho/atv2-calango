@@ -7,14 +7,14 @@ A Calango Investimentos precisa manter as coletas em dia quando a fila cresce. E
 
 ## O que foi demonstrado
 
-Execução completa de 05/12/2026, das 13:34 às 13:46 (America/Sao_Paulo), em ambiente limpo. Os números abaixo vêm do [relatório](docs/relatorio/relatorio-atividade-02.pdf), com prints em `docs/relatorio/prints/` e saídas brutas em `docs/relatorio/evidencias-final/`.
+Execução completa de 05/12/2026, das 14:13 às 14:32 (America/Sao_Paulo), em ambiente limpo. Os números abaixo vêm do [relatório](docs/relatorio/relatorio-atividade-02.pdf), com prints em `docs/relatorio/prints/` (os de terminal são capturas reais da janela do Terminal.app) e saídas brutas em `docs/relatorio/evidencias-final/`.
 
 | Etapa | Resultado observado |
 |---|---|
 | **3 workers fixos** | Run `etapa1_3_fixos`: as três capturas rodaram simultaneamente em `worker-1`, `worker-2` e `worker-3`, na tentativa 1. As tabelas receberam 10 usuários, 20 produtos e 7 carrinhos. Depois, os três containers foram removidos com o núcleo no ar. |
-| **Workers dinâmicos de 5 para 2** | Com 5 réplicas, a run `etapa3_dinamico_5` usou quatro réplicas diferentes. A redução para 2 preservou os IDs e o uptime do núcleo e das réplicas `af261fd3ea52` e `efc9b2383e64`, e removeu as outras três. |
-| **Remoção com uma captura ativa** | A parada de `efc9b2383e64` foi solicitada às 13:39:24, com `capturar_carts` em execução. A captura terminou com sucesso na tentativa 1 às 13:39:42, e o worker saiu com código 0 às 13:39:44. |
-| **Escala automática de 1 a 5 workers** | Cinco runs simultâneas disparadas às 13:40:49. O controlador subiu de 1 para 5 às 13:40:52, e as quatro réplicas novas executaram 12 das 15 capturas. As 20 tasks terminaram em sucesso na tentativa 1, e a capacidade desceu uma réplica por vez até 1, entre 13:42:32 e 13:44:26. |
+| **Workers dinâmicos de 5 para 2** | Com 5 réplicas, a run `etapa3_dinamico_5` usou três réplicas diferentes. A redução para 2 preservou os IDs e o uptime do núcleo e das réplicas `54588b88afda` e `d6ddea79ed12`, e removeu as outras três. |
+| **Remoção com uma captura ativa** | A parada de `d6ddea79ed12` foi solicitada às 14:20:21, com `capturar_users` em execução. A captura terminou com sucesso na tentativa 1 às 14:20:32, e o worker saiu com código 0 às 14:20:35. |
+| **Escala automática de 1 a 5 workers** | Cinco runs simultâneas disparadas às 14:21:56. O controlador subiu de 1 para 5 às 14:21:58, e as quatro réplicas novas executaram 12 das 15 capturas. As 20 tasks terminaram em sucesso na tentativa 1, e a capacidade desceu uma réplica por vez até 1, entre 14:23:33 e 14:25:28. |
 
 ## Ensaio de duas horas
 

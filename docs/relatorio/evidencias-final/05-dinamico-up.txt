@@ -1,14 +1,14 @@
-[2026-12-05 13:37:34 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml up -d --scale airflow-worker=5
- Container calango-workers-airflow-worker-3 Creating 
- Container calango-workers-airflow-worker-5 Creating 
+[2026-12-05 14:18:32 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml up -d --scale airflow-worker=5
  Container calango-workers-airflow-worker-2 Creating 
+ Container calango-workers-airflow-worker-5 Creating 
+ Container calango-workers-airflow-worker-3 Creating 
  Container calango-workers-airflow-worker-4 Creating 
  Container calango-workers-airflow-worker-1 Creating 
- Container calango-workers-airflow-worker-2 Created 
- Container calango-workers-airflow-worker-3 Created 
  Container calango-workers-airflow-worker-4 Created 
- Container calango-workers-airflow-worker-1 Created 
+ Container calango-workers-airflow-worker-3 Created 
  Container calango-workers-airflow-worker-5 Created 
+ Container calango-workers-airflow-worker-1 Created 
+ Container calango-workers-airflow-worker-2 Created 
  Container calango-workers-airflow-worker-1 Starting 
  Container calango-workers-airflow-worker-1 Started 
  Container calango-workers-airflow-worker-2 Starting 

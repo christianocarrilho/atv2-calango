@@ -1,28 +1,28 @@
-[2026-12-05 13:37:49 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}	{{.Name}}	{{.Status}}'
+[2026-12-05 14:18:52 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}\t{{.Name}}\t{{.Status}}'
 CONTAINER ID   NAME                               STATUS
-af261fd3ea52   calango-workers-airflow-worker-1   Up 15 seconds (healthy)
-efc9b2383e64   calango-workers-airflow-worker-2   Up 15 seconds (healthy)
-a805d9fc3f45   calango-workers-airflow-worker-3   Up 15 seconds (healthy)
-9d79192962cb   calango-workers-airflow-worker-4   Up 15 seconds (healthy)
-fc2ad8984d8a   calango-workers-airflow-worker-5   Up 15 seconds (healthy)
+54588b88afda   calango-workers-airflow-worker-1   Up 19 seconds (healthy)
+d6ddea79ed12   calango-workers-airflow-worker-2   Up 19 seconds (healthy)
+9b9c1c0ec017   calango-workers-airflow-worker-3   Up 19 seconds (healthy)
+5494dba689c1   calango-workers-airflow-worker-4   Up 19 seconds (healthy)
+d337c7f8203e   calango-workers-airflow-worker-5   Up 19 seconds (healthy)
 
-[2026-12-05 13:37:49 -03] $ for c in $(docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps -q); do docker inspect -f '{{.Name}} hostname={{.Config.Hostname}}' $c; done
-/calango-workers-airflow-worker-1 hostname=af261fd3ea52
-/calango-workers-airflow-worker-2 hostname=efc9b2383e64
-/calango-workers-airflow-worker-3 hostname=a805d9fc3f45
-/calango-workers-airflow-worker-4 hostname=9d79192962cb
-/calango-workers-airflow-worker-5 hostname=fc2ad8984d8a
+[2026-12-05 14:18:52 -03] $ for c in $(docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps -q); do docker inspect -f '{{.Name}} hostname={{.Config.Hostname}}' $c; done
+/calango-workers-airflow-worker-1 hostname=54588b88afda
+/calango-workers-airflow-worker-2 hostname=d6ddea79ed12
+/calango-workers-airflow-worker-3 hostname=9b9c1c0ec017
+/calango-workers-airflow-worker-4 hostname=5494dba689c1
+/calango-workers-airflow-worker-5 hostname=d337c7f8203e
 
-[2026-12-05 13:37:50 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
-->  celery@a805d9fc3f45: OK
+[2026-12-05 14:18:52 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
+->  celery@d6ddea79ed12: OK
         pong
-->  celery@9d79192962cb: OK
+->  celery@d337c7f8203e: OK
         pong
-->  celery@fc2ad8984d8a: OK
+->  celery@54588b88afda: OK
         pong
-->  celery@efc9b2383e64: OK
+->  celery@9b9c1c0ec017: OK
         pong
-->  celery@af261fd3ea52: OK
+->  celery@5494dba689c1: OK
         pong
 
 5 nodes online.

@@ -1,28 +1,28 @@
-[2026-12-05 13:37:16 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml down
- Container calango-worker-3 Stopping 
+[2026-12-05 14:18:18 -03] $ docker compose -f airflow-workers/docker-compose-workers.yaml down
  Container calango-worker-2 Stopping 
  Container calango-worker-1 Stopping 
+ Container calango-worker-3 Stopping 
  Container calango-worker-2 Stopped 
  Container calango-worker-2 Removing 
- Container calango-worker-3 Stopped 
- Container calango-worker-3 Removing 
  Container calango-worker-1 Stopped 
  Container calango-worker-1 Removing 
+ Container calango-worker-3 Stopped 
+ Container calango-worker-3 Removing 
  Container calango-worker-2 Removed 
- Container calango-worker-3 Removed 
  Container calango-worker-1 Removed 
+ Container calango-worker-3 Removed 
 
-[2026-12-05 13:37:18 -03] $ docker ps -a --filter label=com.docker.compose.project=calango-workers
+[2026-12-05 14:18:20 -03] $ docker ps -a --filter label=com.docker.compose.project=calango-workers
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 
-[2026-12-05 13:37:18 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml ps --format 'table {{.Name}}	{{.Service}}	{{.Status}}'
+[2026-12-05 14:18:20 -03] $ docker compose -f airflow-scheduler/docker-compose-scheduler.yaml ps --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'
 NAME                        SERVICE             STATUS
-calango-airflow-scheduler   airflow-scheduler   Up 2 minutes (healthy)
-calango-airflow-webserver   airflow-webserver   Up 2 minutes (healthy)
-calango-flower              flower              Up 2 minutes (healthy)
-calango-postgres            postgres            Up 2 minutes (healthy)
-calango-redis               redis               Up 2 minutes (healthy)
+calango-airflow-scheduler   airflow-scheduler   Up 4 minutes (healthy)
+calango-airflow-webserver   airflow-webserver   Up 4 minutes (healthy)
+calango-flower              flower              Up 4 minutes (healthy)
+calango-postgres            postgres            Up 4 minutes (healthy)
+calango-redis               redis               Up 4 minutes (healthy)
 
-[2026-12-05 13:37:18 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
+[2026-12-05 14:18:20 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
 Error: No nodes replied within time constraint
 

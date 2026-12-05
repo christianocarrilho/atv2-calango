@@ -1,44 +1,44 @@
-[2026-12-05 13:38:46 -03] $ docker ps --filter name=calango- --format '{{.ID}} {{.Names}} {{.Status}}'
-af261fd3ea52 calango-workers-airflow-worker-1 Up About a minute (healthy)
-fc2ad8984d8a calango-workers-airflow-worker-5 Up About a minute (healthy)
-efc9b2383e64 calango-workers-airflow-worker-2 Up About a minute (healthy)
-9d79192962cb calango-workers-airflow-worker-4 Up About a minute (healthy)
-a805d9fc3f45 calango-workers-airflow-worker-3 Up About a minute (healthy)
-67984e6b8e93 calango-airflow-webserver Up 4 minutes (healthy)
-d479e7d6d960 calango-flower Up 4 minutes (healthy)
-368b9c64dfd6 calango-airflow-scheduler Up 4 minutes (healthy)
-f0283b77f037 calango-postgres Up 4 minutes (healthy)
-6b2764593a01 calango-redis Up 4 minutes (healthy)
+[2026-12-05 14:19:43 -03] $ docker ps --filter name=calango- --format '{{.ID}} {{.Names}} {{.Status}}'
+d337c7f8203e calango-workers-airflow-worker-5 Up About a minute (healthy)
+d6ddea79ed12 calango-workers-airflow-worker-2 Up About a minute (healthy)
+54588b88afda calango-workers-airflow-worker-1 Up About a minute (healthy)
+5494dba689c1 calango-workers-airflow-worker-4 Up About a minute (healthy)
+9b9c1c0ec017 calango-workers-airflow-worker-3 Up About a minute (healthy)
+0fb5d0ba1ee0 calango-airflow-scheduler Up 5 minutes (healthy)
+db9d629b2c03 calango-airflow-webserver Up 5 minutes (healthy)
+4c1d4b928e15 calango-flower Up 5 minutes (healthy)
+4329e355edde calango-postgres Up 5 minutes (healthy)
+18b321c109ea calango-redis Up 5 minutes (healthy)
 
-[2026-12-05 13:38:46 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml up -d --no-recreate --scale airflow-worker=2
+[2026-12-05 14:19:43 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml up -d --no-recreate --scale airflow-worker=2
  Container calango-workers-airflow-worker-1 Running 
  Container calango-workers-airflow-worker-2 Running 
- Container calango-workers-airflow-worker-3 Stopping 
  Container calango-workers-airflow-worker-5 Stopping 
  Container calango-workers-airflow-worker-4 Stopping 
+ Container calango-workers-airflow-worker-3 Stopping 
  Container calango-workers-airflow-worker-3 Stopped 
  Container calango-workers-airflow-worker-3 Removing 
- Container calango-workers-airflow-worker-5 Stopped 
- Container calango-workers-airflow-worker-5 Removing 
  Container calango-workers-airflow-worker-4 Stopped 
  Container calango-workers-airflow-worker-4 Removing 
+ Container calango-workers-airflow-worker-5 Stopped 
+ Container calango-workers-airflow-worker-5 Removing 
  Container calango-workers-airflow-worker-3 Removed 
  Container calango-workers-airflow-worker-4 Removed 
  Container calango-workers-airflow-worker-5 Removed 
 
-[2026-12-05 13:38:49 -03] $ docker ps --filter name=calango- --format '{{.ID}} {{.Names}} {{.Status}}'
-af261fd3ea52 calango-workers-airflow-worker-1 Up About a minute (healthy)
-efc9b2383e64 calango-workers-airflow-worker-2 Up About a minute (healthy)
-67984e6b8e93 calango-airflow-webserver Up 4 minutes (healthy)
-d479e7d6d960 calango-flower Up 4 minutes (healthy)
-368b9c64dfd6 calango-airflow-scheduler Up 4 minutes (healthy)
-f0283b77f037 calango-postgres Up 4 minutes (healthy)
-6b2764593a01 calango-redis Up 4 minutes (healthy)
+[2026-12-05 14:19:46 -03] $ docker ps --filter name=calango- --format '{{.ID}} {{.Names}} {{.Status}}'
+d6ddea79ed12 calango-workers-airflow-worker-2 Up About a minute (healthy)
+54588b88afda calango-workers-airflow-worker-1 Up About a minute (healthy)
+0fb5d0ba1ee0 calango-airflow-scheduler Up 5 minutes (healthy)
+db9d629b2c03 calango-airflow-webserver Up 5 minutes (healthy)
+4c1d4b928e15 calango-flower Up 5 minutes (healthy)
+4329e355edde calango-postgres Up 5 minutes (healthy)
+18b321c109ea calango-redis Up 5 minutes (healthy)
 
-[2026-12-05 13:38:49 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
-->  celery@af261fd3ea52: OK
+[2026-12-05 14:19:46 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
+->  celery@54588b88afda: OK
         pong
-->  celery@efc9b2383e64: OK
+->  celery@d6ddea79ed12: OK
         pong
 
 2 nodes online.

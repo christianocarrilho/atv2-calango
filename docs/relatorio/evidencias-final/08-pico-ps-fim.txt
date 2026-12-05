@@ -1,9 +1,9 @@
-[2026-12-05 13:44:43 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}	{{.Name}}	{{.Status}}'
+[2026-12-05 14:26:02 -03] $ docker compose -f airflow-workers/docker-compose-workers-dynamic.yaml ps --format 'table {{.ID}}\t{{.Name}}\t{{.Status}}'
 CONTAINER ID   NAME                               STATUS
-af261fd3ea52   calango-workers-airflow-worker-1   Up 7 minutes (healthy)
+54588b88afda   calango-workers-airflow-worker-1   Up 7 minutes (healthy)
 
-[2026-12-05 13:44:43 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
-->  celery@af261fd3ea52: OK
+[2026-12-05 14:26:03 -03] $ docker exec -e PYTHONWARNINGS=ignore calango-flower celery --app airflow.providers.celery.executors.celery_executor.app inspect ping
+->  celery@54588b88afda: OK
         pong
 
 1 node online.
